@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bandeja de autorización</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.claro{--bg:#EDF1F5;--sf:#FFFFFF;--sf2:#F6F8FA;--tx:#14202B;--mu:#4A5866;--ln:#C5D0DB;--ac:#1F5F99;--ac2:#A85514;--hb:#1F3A55;--ht:#FFFFFF;--r1:#FFFFFF;--r2:#E6EEF7;--sel:#FFF1BF;--ok:#1E7A46;--onac:#FFFFFF}
+.oscuro{--bg:#0E151C;--sf:#17212B;--sf2:#1D2934;--tx:#E6EDF3;--mu:#A3B3C2;--ln:#2E3D4B;--ac:#5BA3E0;--ac2:#F0A04B;--hb:#0A1F31;--ht:#E6EDF3;--r1:#17212B;--r2:#1F2D3A;--sel:#3D3510;--ok:#5CC98A;--onac:#0E151C}
+.contraste{--bg:#000;--sf:#000;--sf2:#000;--tx:#FFF;--mu:#FFFF00;--ln:#FFF;--ac:#FFFF00;--ac2:#00FFFF;--hb:#FFF;--ht:#000;--r1:#000;--r2:#222;--sel:#003A66;--ok:#00FF66;--onac:#000}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid var(--ln);padding:7px 10px;font-size:13px;white-space:nowrap;color:var(--tx)}
+.t thead th{background:var(--hb);color:var(--ht);text-align:left;font-weight:600;font-size:12px}
+.t tbody tr:nth-child(odd) td,.t tbody tr:nth-child(odd) th{background:var(--r1)}
+.t tbody tr:nth-child(even) td,.t tbody tr:nth-child(even) th{background:var(--r2)}
+.t tbody tr.sel td,.t tbody tr.sel th{background:var(--sel)}
+.k{font:600 11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--ln);border-radius:4px;padding:3px 5px;color:var(--tx);background:var(--sf2)}
+input{font:inherit;font-size:14px;color:var(--tx);background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+input:focus{outline:3px solid var(--ac);outline-offset:1px}
+button,a.fk{font:inherit;cursor:pointer}
+.tb{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:6px;padding:6px 10px;min-height:34px;display:flex;align-items:center;gap:6px;font-size:13px}
+.tb.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);font-weight:500}
+.lb span{display:flex;align-items:center;gap:6px}
+.oculto{display:none !important}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+.warn{color:var(--ac2);font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tab{border:0;border-bottom:3px solid transparent;background:none;color:var(--mu);padding:10px 16px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+</style>
+</helmet>
+<div class="{{tema}}" style="width: 1920px; min-width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="background: var(--hb); color: var(--ht); padding: 12px 24px; display: flex; align-items: center; gap: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"></path><path d="M3 13h5l1 3h6l1-3h5"></path></svg><h1 style="margin: 0; font-size: 19px">Bandeja de autorización</h1><span class="k">Ctrl+F2</span>
+<div style="margin-left: auto; display: flex; gap: 18px; align-items: center; font-size: 13px"><span style="display:flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>SUPERVISOR · Agente 03</span><div role="group" aria-label="Tema" style="display: flex; gap: 4px">
+<button class="{{bClaro}}" onClick="{{toClaro}}" aria-label="Tema claro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button>
+<button class="{{bOscuro}}" onClick="{{toOscuro}}" aria-label="Tema oscuro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"></path></svg></button>
+<button class="{{bContraste}}" onClick="{{toContraste}}" aria-label="Alto contraste"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"></path></svg></button>
+</div></div>
+</header>
+<div style="display:flex;gap:16px;padding:16px 24px;flex:1;min-height:0">
+<section class="card" aria-label="Documentos en revisión" style="width:520px;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ln)"><h2 style="margin:0;font-size:14px;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>En revisión</h2><span class="pill" style="background:var(--ac2);color:#000">4</span><div style="margin-left:auto;width:220px"><label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span><input defaultValue="Buscar folio o cliente" ></label></div></div>
+<table class="t"><thead><tr><th scope="col" class="num">Folio</th><th scope="col">Recibido</th><th scope="col">Cliente / caja</th><th scope="col">Motivo</th><th scope="col" class="num">Total</th></tr></thead><tbody><tr class="sel"><th scope="row" class="num" style="font-weight:600">1045</th><td>14/12 09:12</td><td>ESTRUCTURAS Y HERRERÍA DEL PACÍFICO<div style="font-size:11px;color:var(--mu)">CAJA-02 · María L.</div></td><td>Descuento + crédito</td><td class="num">21,803.05</td></tr><tr><th scope="row" class="num" style="font-weight:600">1044</th><td>14/12 09:05</td><td>JUAN PÉREZ RAMOS<div style="font-size:11px;color:var(--mu)">CAJA-01 · Luis G.</div></td><td>Descuento</td><td class="num">4,380.20</td></tr><tr><th scope="row" class="num" style="font-weight:600">1041</th><td>14/12 08:47</td><td>CONSTRUCTORA ARENAL<div style="font-size:11px;color:var(--mu)">CAJA-03 · Ana P.</div></td><td>Crédito excedido</td><td class="num">31,906.00</td></tr><tr><th scope="row" class="num" style="font-weight:600">1039</th><td>14/12 08:30</td><td>TALLER SOLDADURAS DEL NORTE<div style="font-size:11px;color:var(--mu)">CAJA-04 · Raúl M.</div></td><td>Descuento</td><td class="num">12,118.75</td></tr></tbody></table>
+<div style="margin-top:auto;padding:12px 14px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln)">Al autorizar, el documento regresa a la caja que lo envió con estado <b style="color:var(--tx)">Devuelto a caja</b>. El cajero lo toma y continúa.</div>
+</section>
+<main style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+<section class="card" style="padding:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end">
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>Folio POS</span><input defaultValue="1045 · Remisión crédito" ></label>
+<label class="lb" style="grid-column:span 2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Cliente</span><input defaultValue="CL0458 · ESTRUCTURAS Y HERRERÍA DEL PACÍFICO SA DE CV" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Enviado por</span><input defaultValue="CAJA-02 · María L. · 09:12" ></label>
+<label class="lb" style="grid-column:span 2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12l-4 4H4z"></path><path d="M8 9h8M8 13h5"></path></svg>Nota del cajero</span><input defaultValue="Cliente pide 8% en placa, ángulo y solera" ></label>
+</section>
+<section class="card" aria-label="Partidas con costos" style="overflow:hidden">
+<div style="padding:10px 14px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--ln)"><h2 style="margin:0;font-size:14px;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"></path><circle cx="7" cy="7" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>Descuentos por partida</h2><span style="font-size:12px;color:var(--mu)">Desc. máx = hasta el costo promedio de Comercial. Se puede pasar con advertencia.</span>
+<div style="margin-left:auto;display:flex;gap:6px"><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"></path><circle cx="7" cy="7" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>Aplicar solicitado</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Aplicar máximo sin pérdida</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Quitar descuentos</button></div></div>
+<table class="t"><thead><tr><th scope="col" class="num">#</th><th scope="col">Código</th><th scope="col">Descripción</th><th scope="col">Unidad</th><th scope="col" class="num">Cantidad</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Costo prom.</th><th scope="col" class="num">Desc. solicitado %</th><th scope="col" class="num">Desc. máx %</th><th scope="col" class="num">Desc. autorizado %</th><th scope="col" class="num">Precio neto</th><th scope="col" class="num">Margen %</th><th scope="col">Estado</th></tr></thead><tbody><tr><th scope="row" class="num" style="font-weight:500">1</th><td>PL5204</td><td>Placa A36 1/4"</td><td>kg</td><td class="num">297.68</td><td class="num">28.5000</td><td class="num">23.1000</td><td class="num">8.00</td><td class="num" style="font-weight:600">18.95</td><td class="num" style="padding:3px 6px"><input defaultValue="8.00" style="text-align:right;padding:4px 8px;width:80px;font-size:13px" aria-label="Descuento autorizado renglón 1"></td><td class="num">26.2200</td><td class="num">11.90</td><td><span style="color:var(--ok);display:inline-flex;gap:4px;align-items:center;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Dentro</span></td></tr><tr><th scope="row" class="num" style="font-weight:500">2</th><td>SC04</td><td>Servicio de corte 1/4"</td><td>m</td><td class="num">7.32</td><td class="num">35.0000</td><td class="num">—</td><td class="num">0.00</td><td class="num" style="font-weight:600">—</td><td class="num" style="padding:3px 6px"><input defaultValue="0.00" style="text-align:right;padding:4px 8px;width:80px;font-size:13px" aria-label="Descuento autorizado renglón 2"></td><td class="num">35.0000</td><td class="num">—</td><td></td></tr><tr><th scope="row" class="num" style="font-weight:500">3</th><td>ANG-1414</td><td>Ángulo 1 1/4" x 1/8" (6.10 m)</td><td>pz</td><td class="num">10.00</td><td class="num">342.0000</td><td class="num">298.4000</td><td class="num">8.00</td><td class="num" style="font-weight:600">12.75</td><td class="num" style="padding:3px 6px"><input defaultValue="8.00" style="text-align:right;padding:4px 8px;width:80px;font-size:13px" aria-label="Descuento autorizado renglón 3"></td><td class="num">314.6400</td><td class="num">5.16</td><td><span style="color:var(--ok);display:inline-flex;gap:4px;align-items:center;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Dentro</span></td></tr><tr class="sel"><th scope="row" class="num" style="font-weight:500">4</th><td>SOL-0214</td><td>Solera 2" x 1/4" (6.10 m)</td><td>pz</td><td class="num">6.00</td><td class="num">398.0000</td><td class="num">361.2000</td><td class="num">8.00</td><td class="num" style="font-weight:600">9.25</td><td class="num" style="padding:3px 6px"><input defaultValue="10.00" style="text-align:right;padding:4px 8px;width:80px;font-size:13px" aria-label="Descuento autorizado renglón 4"></td><td class="num">358.2000</td><td class="num">-0.84</td><td><span class="warn" style="display:inline-flex;gap:4px;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17v.5"></path></svg>Bajo costo</span></td></tr><tr><th scope="row" class="num" style="font-weight:500">5</th><td>PTR-2214</td><td>PTR 2" x 2" cal. 14 (6.10 m)</td><td>pz</td><td class="num">4.00</td><td class="num">489.0000</td><td class="num">402.0000</td><td class="num">0.00</td><td class="num" style="font-weight:600">17.79</td><td class="num" style="padding:3px 6px"><input defaultValue="5.00" style="text-align:right;padding:4px 8px;width:80px;font-size:13px" aria-label="Descuento autorizado renglón 5"></td><td class="num">464.5500</td><td class="num">13.46</td><td><span style="color:var(--ok);display:inline-flex;gap:4px;align-items:center;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Dentro</span></td></tr><tr><th scope="row" class="num" style="font-weight:500">6</th><td>LAM-C18</td><td>Lámina negra cal. 18 4' x 8'</td><td>pz</td><td class="num">3.00</td><td class="num">1,145.0000</td><td class="num">980.0000</td><td class="num">0.00</td><td class="num" style="font-weight:600">14.41</td><td class="num" style="padding:3px 6px"><input defaultValue="0.00" style="text-align:right;padding:4px 8px;width:80px;font-size:13px" aria-label="Descuento autorizado renglón 6"></td><td class="num">1,145.0000</td><td class="num">14.41</td><td></td></tr></tbody></table>
+</section>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"></path></svg>Simulación</h2>
+<div style="display:flex;justify-content:space-between"><span>Importe</span><span>$ 19,939.08</span></div>
+<div style="display:flex;justify-content:space-between"><span>Descuento solicitado</span><span>− $ 1,143.35</span></div>
+<div style="display:flex;justify-content:space-between"><span>Descuento autorizado</span><span style="font-weight:700">− $ 1,288.91</span></div>
+<div style="display:flex;justify-content:space-between"><span>IVA 16%</span><span>$ 2,984.03</span></div>
+<div style="display:flex;justify-content:space-between;border-top:2px solid var(--ln);padding-top:8px;align-items:baseline"><b>TOTAL</b><span style="font-size:26px;font-weight:700;color:var(--ac)">$ 21,634.20</span></div>
+<div style="display:flex;justify-content:space-between;color:var(--mu);font-size:13px"><span>Margen global (sin servicios)</span><span>9.89 %</span></div>
+</section>
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14px">
+<h2 style="margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Crédito del cliente</h2>
+<div style="display:flex;justify-content:space-between"><span>Límite en Comercial</span><span>$ 80,000.00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Saldo actual</span><span>$ 71,350.00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Disponible</span><span>$ 8,650.00</span></div>
+<div style="display:flex;justify-content:space-between"><span>Este documento</span><span>$ 21,634.20</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center" class="warn"><span style="display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17v.5"></path></svg>Excede por</span><span>$ 12,984.20</span></div>
+<div style="display:flex;gap:8px;align-items:end;margin-top:4px"><label class="lb" style="flex:1"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Nuevo límite</span><input defaultValue="95,000.00" style="text-align:right"></label><button class="tb" style="min-height:38px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Aplicar en Comercial</button></div>
+<div style="font-size:11px;color:var(--mu)">Se cambia con el SDK (fEditaCteProv), no por SQL directo. Queda en bitácora.</div>
+</section>
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);display:flex;gap:6px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>Decisión</h2>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12l-4 4H4z"></path><path d="M8 9h8M8 13h5"></path></svg>Comentario para caja</span><input defaultValue="Autorizado 8%; solera al 10% bajo costo por volumen." ></label>
+<button style="min-height:46px;background:var(--ac);color:var(--onac);border:0;border-radius:8px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Autorizar y devolver a caja</button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>Devolver sin cambios</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Rechazar</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16z"></path></svg>Editar documento</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Terminar yo mismo</button></div>
+</section>
+</div>
+</main>
+</div>
+<footer style="background:var(--sf);border-top:1px solid var(--ln);padding:8px 24px;display:flex;gap:18px;font-size:12px;color:var(--mu)"><span>Las filas resaltadas quedan bajo costo y piden confirmación al autorizar.</span><span style="margin-left:auto">Del Ángel Tecnologías Informáticas</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","oscuro","contraste"],"default":"claro"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const tema = s.tema || this.props.tema || 'claro';
+    const set = (t) => () => this.setState({ tema: t });
+
+    return {
+      tema,
+      bClaro: tema === 'claro' ? 'tb on' : 'tb',
+      bOscuro: tema === 'oscuro' ? 'tb on' : 'tb',
+      bContraste: tema === 'contraste' ? 'tb on' : 'tb',
+      toClaro: set('claro'), toOscuro: set('oscuro'), toContraste: set('contraste'),
+
+    };
+  }
+}
+</script>
+</body>
+</html>

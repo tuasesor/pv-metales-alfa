@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Datos de envío</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.claro{--bg:#EDF1F5;--sf:#FFFFFF;--sf2:#F6F8FA;--tx:#14202B;--mu:#4A5866;--ln:#C5D0DB;--ac:#1F5F99;--ac2:#A85514;--hb:#1F3A55;--ht:#FFFFFF;--r1:#FFFFFF;--r2:#E6EEF7;--sel:#FFF1BF;--ok:#1E7A46;--onac:#FFFFFF}
+.oscuro{--bg:#0E151C;--sf:#17212B;--sf2:#1D2934;--tx:#E6EDF3;--mu:#A3B3C2;--ln:#2E3D4B;--ac:#5BA3E0;--ac2:#F0A04B;--hb:#0A1F31;--ht:#E6EDF3;--r1:#17212B;--r2:#1F2D3A;--sel:#3D3510;--ok:#5CC98A;--onac:#0E151C}
+.contraste{--bg:#000;--sf:#000;--sf2:#000;--tx:#FFF;--mu:#FFFF00;--ln:#FFF;--ac:#FFFF00;--ac2:#00FFFF;--hb:#FFF;--ht:#000;--r1:#000;--r2:#222;--sel:#003A66;--ok:#00FF66;--onac:#000}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid var(--ln);padding:7px 10px;font-size:13px;white-space:nowrap;color:var(--tx)}
+.t thead th{background:var(--hb);color:var(--ht);text-align:left;font-weight:600;font-size:12px}
+.t tbody tr:nth-child(odd) td,.t tbody tr:nth-child(odd) th{background:var(--r1)}
+.t tbody tr:nth-child(even) td,.t tbody tr:nth-child(even) th{background:var(--r2)}
+.t tbody tr.sel td,.t tbody tr.sel th{background:var(--sel)}
+.k{font:600 11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--ln);border-radius:4px;padding:3px 5px;color:var(--tx);background:var(--sf2)}
+input{font:inherit;font-size:14px;color:var(--tx);background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+input:focus{outline:3px solid var(--ac);outline-offset:1px}
+button,a.fk{font:inherit;cursor:pointer}
+.tb{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:6px;padding:6px 10px;min-height:34px;display:flex;align-items:center;gap:6px;font-size:13px}
+.tb.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);font-weight:500}
+.lb span{display:flex;align-items:center;gap:6px}
+.oculto{display:none !important}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+.warn{color:var(--ac2);font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.tab{border:0;border-bottom:3px solid transparent;background:none;color:var(--mu);padding:10px 16px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.tab.on{color:var(--ac);border-bottom-color:var(--ac)}
+</style>
+</helmet>
+<div class="{{tema}}" style="width: 1400px; min-width: 1400px; height: 900px; box-sizing: border-box; overflow: hidden; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="background: var(--hb); color: var(--ht); padding: 12px 24px; display: flex; align-items: center; gap: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg><h1 style="margin: 0; font-size: 19px">Datos de envío</h1><span class="k">Ctrl+F3</span>
+<div style="margin-left: auto; display: flex; gap: 18px; align-items: center; font-size: 13px"><span style="display:flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>CAJA-02 · María L.</span><div role="group" aria-label="Tema" style="display: flex; gap: 4px">
+<button class="{{bClaro}}" onClick="{{toClaro}}" aria-label="Tema claro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button>
+<button class="{{bOscuro}}" onClick="{{toOscuro}}" aria-label="Tema oscuro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"></path></svg></button>
+<button class="{{bContraste}}" onClick="{{toContraste}}" aria-label="Alto contraste"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"></path></svg></button>
+</div></div>
+</header>
+<div style="display:flex;gap:16px;padding:16px 24px;flex:1;min-height:0">
+<section class="card" style="width:640px;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:10px 14px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--ln)"><h2 style="margin:0;font-size:14px;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Direcciones de CL0458 · TALLER HERRERÍA RUIZ</h2></div>
+<div style="padding:10px 14px;border-bottom:1px solid var(--ln)"><label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Filtrar (calle, colonia, CP o teléfono) · se filtra solo mientras capturas a la derecha</span><input defaultValue="DEL MAR" ></label></div>
+<table class="t"><thead><tr><th scope="col">Tipo</th><th scope="col">Origen</th><th scope="col">Calle y número</th><th scope="col">Int.</th><th scope="col">Colonia</th><th scope="col" class="num">CP</th><th scope="col">Ciudad</th></tr></thead><tbody><tr class="sel"><td>Envío</td><td>POS · 2 usos</td><td>AV. DEL MAR 1820</td><td>—</td><td>TELLERÍA</td><td class="num">82017</td><td>MAZATLÁN</td></tr><tr><td>Envío</td><td>POS · 3 usos</td><td>AV. DEL MAR 1820 (BODEGA)</td><td>2</td><td>TELLERÍA</td><td class="num">82017</td><td>MAZATLÁN</td></tr></tbody></table>
+<div style="padding:8px 14px;font-size:12px;color:var(--mu)">2 de 5 direcciones coinciden · Esc limpia el filtro</div><div style="padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap"><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Usar seleccionada <span class="k">⏎</span></button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nueva dirección <span class="k">Ins</span></button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>Copiar como nueva</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Igual a la fiscal</button></div>
+<div style="margin-top:auto;padding:12px 14px;font-size:12px;color:var(--mu);border-top:1px solid var(--ln)">Las direcciones de Comercial solo se leen; para cambiar una, cópiala como nueva. Las del POS se guardan en la base del POS y se pueden corregir.</div>
+</section>
+<section class="card" style="flex:1;min-width:0;padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:14px;display:flex;gap:8px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Envío de este documento · Folio 1045</h2>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">
+<label class="lb" style="grid-column:span 3"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Recibe (Destinatario)</span><input defaultValue="ING. MARCO RUIZ" ></label>
+<label class="lb" style="grid-column:span 2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>Teléfono del pedido</span><input defaultValue="6691010101" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l2 12H4z"></path><circle cx="12" cy="5" r="2"></circle></svg>Peso del envío (kg)</span><input defaultValue="624.27" readOnly style="text-align:right"></label>
+<div class="warn" style="grid-column:span 6;display:flex;gap:8px;align-items:center;border:2px solid var(--ac2);border-radius:8px;padding:8px 12px;font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 17v.5"></path></svg>Coincide con una dirección ya usada (Folio 1045 · AV. DEL MAR 1820, TELLERÍA 82017). <button class="tb" style="margin-left:auto"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Usar esa</button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Es otra</button></div>
+<label class="lb" style="grid-column:span 6"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12l-4 4H4z"></path><path d="M8 9h8M8 13h5"></path></svg>Referencias de entrega <span style="margin-left:auto;font-weight:600">59/60</span></span><input defaultValue="OBRA, PORTÓN NEGRO FRENTE A GASOLINERA, PREG. POR ING. RUIZ" maxLength="60"></label>
+<div style="grid-column:span 6;font-size:11px;color:var(--mu);margin-top:-6px">Se manda al campo «Cuenta Mensajería» del documento, como se usa hoy en Comercial.</div>
+<label class="lb" style="grid-column:span 3"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Calle</span><input defaultValue="AV. DEL MAR" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>Núm. ext.</span><input defaultValue="1820" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>Núm. int.</span><input defaultValue="" ></label>
+<div style="display:flex;align-items:end"><button class="tb" style="width:100%;justify-content:center;min-height:38px;color:var(--ac2);font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Ver en mapa</button></div>
+<label class="lb" style="grid-column:span 2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Colonia</span><input defaultValue="TELLERÍA" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>C.P.</span><input defaultValue="82017" maxLength="5"></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Municipio</span><input defaultValue="MAZATLÁN" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Ciudad</span><input defaultValue="MAZATLÁN" ></label>
+<label class="lb" style=""><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Estado</span><input defaultValue="SINALOA" ></label>
+<label class="lb" style="grid-column:span 5"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"></path><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"></path></svg>Ubicación (liga de Maps o coordenadas, opcional)</span><input defaultValue="https://maps.app.goo.gl/…  o  23.2115, -106.4210" ></label>
+<label style="display:flex;gap:8px;align-items:center;font-size:13px;align-self:end;padding-bottom:10px"><input type="checkbox" defaultChecked style="width:18px;height:18px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v.5M14 20h.5M17 17h4v4h-4"></path></svg>QR en remisión</label>
+</div>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;border:1px solid var(--ln);border-radius:8px;padding:10px 12px;background:var(--sf2)"><input type="checkbox" style="width:18px;height:18px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l3 3v15H5z"></path><path d="M8 3v5h8V3M8 21v-7h8v7"></path></svg>Guardar también en el cliente de Comercial <span style="color:var(--mu);font-size:12px">(desmarcado: casi siempre es una obra)</span></label>
+<div style="margin-top:auto;display:flex;gap:8px;justify-content:flex-end"><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Cancelar <span class="k">Esc</span></button><button style="min-height:40px;padding:0 20px;background:var(--ac);color:var(--onac);border:0;border-radius:6px;font-weight:700;display:flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Aceptar <span class="k">F11</span></button></div>
+</section>
+</div>
+<footer style="background:var(--sf);border-top:1px solid var(--ln);padding:8px 24px;display:flex;gap:18px;font-size:12px;color:var(--mu)"><span>Todo se manda por SDK al exportar: dirección de envío del documento + Destinatario, Cuenta Mensajería y Peso.</span><span style="margin-left:auto">Del Ángel Tecnologías Informáticas</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","oscuro","contraste"],"default":"claro"},"$preview":{"width":1400,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const tema = s.tema || this.props.tema || 'claro';
+    const set = (t) => () => this.setState({ tema: t });
+
+    return {
+      tema,
+      bClaro: tema === 'claro' ? 'tb on' : 'tb',
+      bOscuro: tema === 'oscuro' ? 'tb on' : 'tb',
+      bContraste: tema === 'contraste' ? 'tb on' : 'tb',
+      toClaro: set('claro'), toOscuro: set('oscuro'), toContraste: set('contraste'),
+
+    };
+  }
+}
+</script>
+</body>
+</html>

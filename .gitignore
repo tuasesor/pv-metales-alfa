@@ -1,0 +1,8 @@
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+*.suo
+# Configuración por caja (cadena cifrada con DPAPI): nunca al repositorio
+caja.json

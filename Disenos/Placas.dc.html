@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cálculo de placas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.claro{--bg:#EDF1F5;--sf:#FFFFFF;--sf2:#F6F8FA;--tx:#14202B;--mu:#4A5866;--ln:#C5D0DB;--ac:#1F5F99;--ac2:#A85514;--hb:#1F3A55;--ht:#FFFFFF;--r1:#FFFFFF;--r2:#E6EEF7;--sel:#FFF1BF;--ok:#1E7A46;--onac:#FFFFFF}
+.oscuro{--bg:#0E151C;--sf:#17212B;--sf2:#1D2934;--tx:#E6EDF3;--mu:#A3B3C2;--ln:#2E3D4B;--ac:#5BA3E0;--ac2:#F0A04B;--hb:#0A1F31;--ht:#E6EDF3;--r1:#17212B;--r2:#1F2D3A;--sel:#3D3510;--ok:#5CC98A;--onac:#0E151C}
+.contraste{--bg:#000;--sf:#000;--sf2:#000;--tx:#FFF;--mu:#FFFF00;--ln:#FFF;--ac:#FFFF00;--ac2:#00FFFF;--hb:#FFF;--ht:#000;--r1:#000;--r2:#222;--sel:#003A66;--ok:#00FF66;--onac:#000}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid var(--ln);padding:7px 10px;font-size:13px;white-space:nowrap;color:var(--tx)}
+.t thead th{background:var(--hb);color:var(--ht);text-align:left;font-weight:600;font-size:12px}
+.t tbody tr:nth-child(odd) td,.t tbody tr:nth-child(odd) th{background:var(--r1)}
+.t tbody tr:nth-child(even) td,.t tbody tr:nth-child(even) th{background:var(--r2)}
+.t tbody tr.sel td,.t tbody tr.sel th{background:var(--sel)}
+.k{font:600 11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--ln);border-radius:4px;padding:3px 5px;color:var(--tx);background:var(--sf2)}
+input{font:inherit;font-size:14px;color:var(--tx);background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+input:focus{outline:3px solid var(--ac);outline-offset:1px}
+button,a.fk{font:inherit;cursor:pointer}
+.tb{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:6px;padding:6px 10px;min-height:34px;display:flex;align-items:center;gap:6px;font-size:13px}
+.tb.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);font-weight:500}
+.lb span{display:flex;align-items:center;gap:6px}
+</style>
+</helmet>
+<div class="{{tema}}" style="width: 1240px; height: 800px; box-sizing: border-box; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="background: var(--hb); color: var(--ht); padding: 12px 20px; display: flex; align-items: center; gap: 12px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"></path></svg>
+<h1 style="margin: 0; font-size: 18px">Cálculo de placas</h1><span class="k">F5</span>
+<div role="group" aria-label="Tema" style="margin-left: auto; display: flex; gap: 4px">
+<button class="{{bClaro}}" onClick="{{toClaro}}" aria-label="Tema claro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button>
+<button class="{{bOscuro}}" onClick="{{toOscuro}}" aria-label="Tema oscuro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"></path></svg></button>
+<button class="{{bContraste}}" onClick="{{toContraste}}" aria-label="Alto contraste"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"></path></svg></button>
+</div>
+</header>
+<div style="display: flex; gap: 16px; padding: 16px 20px; flex-grow: 1; min-height: 0">
+<section aria-label="Medidas" style="width: 440px; flex-shrink: 0; background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"></path></svg>Piezas</span><input defaultValue="2" style="text-align: right"></label>
+<div class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"></rect></svg>Forma</span><div role="group" aria-label="Forma" style="display: flex; gap: 4px"><button class="tb on" style="flex-grow: 1; justify-content: center">Recta</button><button class="tb" style="flex-grow: 1; justify-content: center">Rueda</button></div></div>
+</div>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>Calibre (1/16&quot;) — 4 = 1/4&quot;</span><input defaultValue="4 · 1/4&quot; · 6.35 mm"></label>
+<fieldset style="border: 1px solid var(--ln); border-radius: 8px; padding: 10px 12px 12px; margin: 0">
+<legend style="font-size: 12px; color: var(--mu); padding: 0 6px; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"></path><path d="M7 13l2 2M10 10l2 2M13 7l2 2"></path></svg>Ancho (o diámetro)</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<label class="lb"><span>Pies</span><input defaultValue="4" style="text-align: right"></label>
+<label class="lb"><span>Pulgadas</span><input defaultValue="0.00" style="text-align: right"></label>
+<label class="lb"><span>Metros</span><input defaultValue="1.220" style="text-align: right"></label>
+</div>
+</fieldset>
+<fieldset style="border: 1px solid var(--ln); border-radius: 8px; padding: 10px 12px 12px; margin: 0">
+<legend style="font-size: 12px; color: var(--mu); padding: 0 6px; display: flex; gap: 6px; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"></path><path d="M7 13l2 2M10 10l2 2M13 7l2 2"></path></svg>Largo</legend>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<label class="lb"><span>Pies</span><input defaultValue="8" style="text-align: right"></label>
+<label class="lb"><span>Pulgadas</span><input defaultValue="0.00" style="text-align: right"></label>
+<label class="lb"><span>Metros</span><input defaultValue="2.440" style="text-align: right"></label>
+</div>
+</fieldset>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"></path><circle cx="7" cy="7" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>Factor de merma % (por confirmar)</span><input defaultValue="0.0" style="text-align: right"></label>
+<p style="margin: 0; font-size: 12px; color: var(--mu); line-height: 1.5">kg = ancho × largo × calibre × 12.5 × (1 + merma) × piezas. Rueda: se cobra el cuadrado del diámetro.</p>
+</section>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Resultado" style="background: var(--sf); border: 2px solid var(--ac); border-radius: 10px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; color: var(--mu); text-transform: uppercase; letter-spacing: .06em">Peso calculado</span>
+<span style="font-size: 44px; font-weight: 700; color: var(--ac); line-height: 1.1">297.68 kg</span>
+<span style="font-size: 14px">2 Pz Placa 1/4&quot; x 1.22m x 2.44m = 297.68 kg</span>
+</section>
+<section aria-label="Partidas a agregar" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; overflow: hidden">
+<h2 style="margin: 0; padding: 10px 14px; font-size: 13px; color: var(--mu)">Se agregarán al documento</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 16%">Código</th><th scope="col" style="width: 44%">Descripción</th><th scope="col" style="width: 18%; text-align: right">Cantidad</th><th scope="col" style="width: 22%">Se captura por</th></tr></thead>
+<tbody>
+<tr><td>PL5204</td><td>Placa A36 1/4&quot;</td><td style="text-align: right">297.680000</td><td>Kilos</td></tr>
+<tr><td>SC04</td><td>Servicio de corte 1/4&quot; (excede 0.20 m)</td><td style="text-align: right">7.320000</td><td>Metros de corte</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-label="Tabla de calibres" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; overflow: hidden; flex-grow: 1">
+<h2 style="margin: 0; padding: 10px 14px; font-size: 13px; color: var(--mu)">Calibres (Calibres.xml)</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 10%; text-align: right">Cal.</th><th scope="col" style="width: 15%">Pulgadas</th><th scope="col" style="width: 15%; text-align: right">mm</th><th scope="col" style="width: 20%">Placa</th><th scope="col" style="width: 20%">Servicio corte</th><th scope="col" style="width: 20%; text-align: right">Corte desde (m)</th></tr></thead>
+<tbody>
+<tr><td style="text-align: right">2</td><td>1/8&quot;</td><td style="text-align: right">3.18</td><td>PL5202</td><td>SC02</td><td style="text-align: right">0.20</td></tr>
+<tr><td style="text-align: right">3</td><td>3/16&quot;</td><td style="text-align: right">4.76</td><td>PL5203</td><td>SC03</td><td style="text-align: right">0.20</td></tr>
+<tr class="sel"><td style="text-align: right">4</td><td>1/4&quot;</td><td style="text-align: right">6.35</td><td>PL5204</td><td>SC04</td><td style="text-align: right">0.20</td></tr>
+<tr><td style="text-align: right">5</td><td>5/16&quot;</td><td style="text-align: right">7.94</td><td>PL5205</td><td>SC05</td><td style="text-align: right">0.20</td></tr>
+<tr><td style="text-align: right">6</td><td>3/8&quot;</td><td style="text-align: right">9.53</td><td>PL5206</td><td>SC06</td><td style="text-align: right">0.20</td></tr>
+<tr><td style="text-align: right">8</td><td>1/2&quot;</td><td style="text-align: right">12.70</td><td>PL5208</td><td>SC08</td><td style="text-align: right">0.20</td></tr>
+</tbody>
+</table>
+</section>
+</div>
+</div>
+<footer style="background: var(--sf); border-top: 1px solid var(--ln); padding: 10px 20px; display: flex; gap: 10px; justify-content: flex-end">
+<button class="tb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Cerrar <span class="k">Esc</span></button>
+<button style="min-height: 38px; padding: 0 18px; background: var(--ac); color: var(--onac); border: 0; border-radius: 6px; font-weight: 700; display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Agregar al documento <span class="k">Enter</span></button>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","oscuro","contraste"],"default":"claro"},"$preview":{"width":1240,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tema = (this.state && this.state.tema) || this.props.tema || 'claro';
+    const set = (t) => () => this.setState({ tema: t });
+    return {
+      tema,
+      bClaro: tema === 'claro' ? 'tb on' : 'tb',
+      bOscuro: tema === 'oscuro' ? 'tb on' : 'tb',
+      bContraste: tema === 'contraste' ? 'tb on' : 'tb',
+      toClaro: set('claro'), toOscuro: set('oscuro'), toContraste: set('contraste')
+    };
+  }
+}
+</script>
+</body>
+</html>
