@@ -85,8 +85,32 @@ public static class CalculadoraPlacas
 /// CIMPORTEEXTRA1 = kg por pieza, CIMPORTEEXTRA2 = metros por pieza. Se vende la fracción:
 /// piezas = kg ÷ kg por pieza (redondeo a 6, igual que agregaMovtoExterno de la v3).
 /// </summary>
+public enum CampoCantidad { Piezas, Kilos, Metros }
+
 public static class ConversionPiezas
 {
+    /// <summary>
+    /// Campos de captura por producto (como la v3): si tiene kilos por pieza (Importe extra 1) se puede capturar en kg;
+    /// si tiene metros por pieza (Importe extra 2), en metros. Si no tiene ninguno, solo cantidad y Enter no se detiene en kg ni metros.
+    /// </summary>
+    public static (bool Kilos, bool Metros) CamposCaptura(decimal kilosPorPieza, decimal metrosPorPieza) =>
+        (kilosPorPieza > 0m, metrosPorPieza > 0m);
+
+    /// <summary>Recalcula la partida desde cualquiera de los tres campos: piezas, kg totales o metros totales.</summary>
+    public static (decimal Piezas, decimal Kilos, decimal Metros) Recalcular(
+        CampoCantidad origen, decimal valor, decimal kilosPorPieza, decimal metrosPorPieza)
+    {
+        var piezas = origen switch
+        {
+            CampoCantidad.Kilos => PiezasDesdeKilos(valor, kilosPorPieza),
+            CampoCantidad.Metros => PiezasDesdeMetros(valor, metrosPorPieza),
+            _ => Math.Round(valor, Dinero.DecimalesCantidad, MidpointRounding.AwayFromZero),
+        };
+        var kg = origen == CampoCantidad.Kilos ? valor : Math.Round(piezas * kilosPorPieza, 2, MidpointRounding.AwayFromZero);
+        var m = origen == CampoCantidad.Metros ? valor : Math.Round(piezas * metrosPorPieza, 3, MidpointRounding.AwayFromZero);
+        return (piezas, kg, m);
+    }
+
     public static decimal PiezasDesdeKilos(decimal kilos, decimal kilosPorPieza)
     {
         if (kilosPorPieza <= 0m) throw new ReglaNegocioException("El producto no tiene kilos por pieza (Importe extra 1) en Comercial.");

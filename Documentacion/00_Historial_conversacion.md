@@ -46,3 +46,6 @@
 
 **José Antonio (11:52 AM):** fecha de costos la pone el Administrador; desactivar PL5201/PL5202 pero que el Admin los pueda capturar después; ¿conviene GitHub?
 **Claude:** migración 0003 desactiva los dos; GuardarCalibreAsync para el Admin; arreglada carrera en pv_VersionBase; 67 pruebas OK x3; recomienda repo privado en GitHub.
+
+**José Antonio (12:55 PM):** si el producto tiene factor de kilos se puede capturar kg; si tiene metros, también; solo metros omite kg; sin nada no se detiene.
+**Claude:** CamposCaptura/Recalcular en el dominio (piezas↔kg↔metros), 2 pruebas nuevas.

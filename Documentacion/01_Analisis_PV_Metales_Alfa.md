@@ -837,3 +837,5 @@ Pestaña «7 Envío» de Comercial (captura en `img/comercial_envio.png`). Uso r
 * La **fecha de inicio de costos** la captura el Administrador en pantalla (no hay fecha fija).
 * **PL5201 y PL5202** (no existen en Comercial) quedan **desactivados** (migración 0003). El Administrador los puede reactivar o cambiar de código desde el catálogo de calibres (`GuardarCalibreAsync`).
 * Corregida una carrera al arrancar dos cajas a la vez: la tabla `pv_VersionBase` ahora se crea dentro del candado de migración.
+
+**Captura de cantidad (14/dic 12:55 PM, como la v3):** al capturar el código, el Enter se detiene en **Kg totales** solo si el producto tiene kilos por pieza (Importe extra 1) y en **Metros tot.** solo si tiene metros por pieza (Importe extra 2). Si solo tiene metros, omite kg; si no tiene ninguno, solo pasa por Cantidad. Al cambiar cualquiera de los tres (piezas, kg o metros) se recalculan los otros dos (`ConversionPiezas.CamposCaptura` / `Recalcular`).

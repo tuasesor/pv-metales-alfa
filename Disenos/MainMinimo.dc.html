@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>POS principal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.claro{--bg:#EDF1F5;--sf:#FFFFFF;--sf2:#F6F8FA;--tx:#14202B;--mu:#4A5866;--ln:#C5D0DB;--ac:#1F5F99;--ac2:#A85514;--hb:#1F3A55;--ht:#FFFFFF;--r1:#FFFFFF;--r2:#E6EEF7;--sel:#FFF1BF;--ok:#1E7A46;--onac:#FFFFFF}
+.oscuro{--bg:#0E151C;--sf:#17212B;--sf2:#1D2934;--tx:#E6EDF3;--mu:#A3B3C2;--ln:#2E3D4B;--ac:#5BA3E0;--ac2:#F0A04B;--hb:#0A1F31;--ht:#E6EDF3;--r1:#17212B;--r2:#1F2D3A;--sel:#3D3510;--ok:#5CC98A;--onac:#0E151C}
+.contraste{--bg:#000;--sf:#000;--sf2:#000;--tx:#FFF;--mu:#FFFF00;--ln:#FFF;--ac:#FFFF00;--ac2:#00FFFF;--hb:#FFF;--ht:#000;--r1:#000;--r2:#222;--sel:#003A66;--ok:#00FF66;--onac:#000}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid var(--ln);padding:7px 10px;font-size:13px;white-space:nowrap;color:var(--tx)}
+.t thead th{background:var(--hb);color:var(--ht);text-align:left;font-weight:600;font-size:12px}
+.t tbody tr:nth-child(odd) td,.t tbody tr:nth-child(odd) th{background:var(--r1)}
+.t tbody tr:nth-child(even) td,.t tbody tr:nth-child(even) th{background:var(--r2)}
+.t tbody tr.sel td,.t tbody tr.sel th{background:var(--sel)}
+.k{font:600 11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--ln);border-radius:4px;padding:3px 5px;color:var(--tx);background:var(--sf2)}
+input{font:inherit;font-size:14px;color:var(--tx);background:var(--sf2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;min-width:0;width:100%;box-sizing:border-box}
+input:focus{outline:3px solid var(--ac);outline-offset:1px}
+button,a.fk{font:inherit;cursor:pointer}
+.tb{border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:6px;padding:6px 10px;min-height:34px;display:flex;align-items:center;gap:6px;font-size:13px}
+.tb.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.lb{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);font-weight:500}
+.lb span{display:flex;align-items:center;gap:6px}
+</style>
+</helmet>
+<div class="{{tema}}" style="width: 1470px; min-width: 1470px; height: 1030px; overflow: hidden; box-sizing: border-box; background: var(--bg); color: var(--tx); font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+<header style="background: var(--hb); color: var(--ht); padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; margin-right: 8px">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path></svg>
+<div><h1 style="margin: 0; font-size: 18px; font-weight: 700">PV Metales Alfa</h1><div style="font-size: 11px; opacity: .85">Punto de venta · v4.0</div></div>
+</div>
+<div role="group" aria-label="Tipo de documento (F9)" style="display: flex; gap: 4px; background: var(--sf); padding: 3px; border-radius: 8px">
+<button class="tb on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>Cotización</button>
+<button class="tb" style="border-color: transparent">Remisión</button>
+<button class="tb" style="border-color: transparent">Factura</button>
+<span class="k" style="align-self: center; margin: 0 4px">F9</span>
+</div>
+<button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Contado <span class="k">F8</span></button>
+<span style="background: var(--ac2); color: #000; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px">DEVUELTO A CAJA</span>
+<div style="display: flex; gap: 18px; font-size: 13px; margin-left: auto; flex-wrap: wrap; align-items: center">
+<span style="display: flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"></path></svg>Folio <b>1045</b></span>
+<span style="display: flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>14/12/2026</span>
+<span style="display: flex; gap: 6px; align-items: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>CAJERO · María L. · Agente 05 · CAJA-02</span>
+</div>
+<div role="group" aria-label="Tema" style="display: flex; gap: 4px">
+<button class="{{bClaro}}" onClick="{{toClaro}}" aria-label="Tema claro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"></path></svg></button>
+<button class="{{bOscuro}}" onClick="{{toOscuro}}" aria-label="Tema oscuro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"></path></svg></button>
+<button class="{{bContraste}}" onClick="{{toContraste}}" aria-label="Alto contraste"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"></path></svg></button>
+</div>
+</header>
+<div style="background:var(--sf);border-bottom:1px solid var(--ln);padding:8px 20px;display:flex;gap:8px;align-items:center;font-size:13px"><span class="pill" style="background:var(--sf2);color:var(--mu);border:1px solid var(--ln)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>Borrador</span><span style="color:var(--mu)">›</span><span class="pill" style="background:var(--sf2);color:var(--mu);border:1px solid var(--ln)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>En revisión</span><span style="color:var(--mu)">›</span><span class="pill" style="background:var(--ac);color:var(--onac)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>Devuelto a caja</span><span style="color:var(--mu)">›</span><span class="pill" style="background:var(--sf2);color:var(--mu);border:1px solid var(--ln)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l3 3v15H5z"></path><path d="M8 3v5h8V3M8 21v-7h8v7"></path></svg>Guardado</span><span style="color:var(--mu)">›</span><span class="pill" style="background:var(--sf2);color:var(--mu);border:1px solid var(--ln)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Exportado a Comercial</span>
+<div style="margin-left:auto;display:flex;gap:8px;align-items:center;border:2px solid var(--ok);border-radius:8px;padding:6px 12px"><span style="color:var(--ok);display:flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span><b>Autorizado por SUPERVISOR (Agente 03) 09:20</b> · Descuento 8% en 3 partidas, solera al 10% bajo costo · Crédito ampliado a $95,000.00</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px 20px; flex-grow: 1; align-items: flex-start">
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Cliente" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; padding: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>Cliente <span class="k">F3</span></span><input defaultValue="CL0458"></label>
+<label class="lb" style="grid-column: span 2"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg>Razón social</span><input defaultValue="ESTRUCTURAS Y HERRERÍA DEL PACÍFICO SA DE CV"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 10h4M7 14h10"></path></svg>RFC</span><input defaultValue="EHP150312AB7"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>Lista de precios <span class="k">F6</span></span><input defaultValue="1 · Mostrador"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>C.P. fiscal</span><input defaultValue="82050"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>Crédito disponible</span><input defaultValue="$ 23,650.00 de $ 95,000.00"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Envío a <span class="k">Ctrl+F3</span></span><input defaultValue="Obra Av. del Mar 1820, Mazatlán"></label>
+</section>
+
+<section aria-label="Captura de partida" style="background: var(--sf); border: 2px solid var(--ac); border-radius: 10px; padding: 14px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; align-items: end">
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path></svg>Código <span class="k">F4</span></span><input defaultValue="ANG-1414"></label>
+<label class="lb" style="grid-column: span 2"><span>Descripción</span><input defaultValue="Ángulo 1 1/4&quot; x 1/8&quot; (6.10 m)"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"></path></svg>Cantidad</span><input defaultValue="10.000000" style="text-align: right"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l2 12H4z"></path><circle cx="12" cy="5" r="2"></circle></svg>Kg totales</span><input defaultValue="97.600000" style="text-align: right"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"></path><path d="M7 13l2 2M10 10l2 2M13 7l2 2"></path></svg>Metros tot.</span><input defaultValue="61.000000" style="text-align: right"></label>
+<label class="lb"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19L19 5"></path><circle cx="7" cy="7" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>Desc. % <span class="k">F7</span></span><input defaultValue="8.00" style="text-align: right" readOnly title="Bloqueado para cajero"></label>
+<button style="min-height: 40px; background: var(--ac); color: var(--onac); border: 0; border-radius: 6px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Actualizar ⏎</button>
+<div style="grid-column: span 8; display: flex; gap: 22px; font-size: 13px; color: var(--mu); flex-wrap: wrap">
+<span>Precio unitario <b style="color: var(--tx)">$ 342.0000</b></span><span>Importe <b style="color: var(--tx)">$ 3,420.00</b></span><span>Descuento <b style="color: var(--tx)">$ 273.60</b></span><span>IVA 16% <b style="color: var(--tx)">$ 519.84</b></span><span>Total partida <b style="color: var(--tx)">$ 3,768.84</b></span><span style="margin-left: auto">Editando renglón 3 · ↑ ↓ navegar · Supr borrar · Esc nueva captura</span>
+</div>
+</section>
+
+<section aria-label="Partidas" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; overflow: hidden">
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width: 3%; text-align: right">#</th>
+<th scope="col" style="width: 9%">Código</th>
+<th scope="col" style="width: 30%">Descripción / referencia</th>
+<th scope="col" style="width: 9%; text-align: right">Cantidad</th>
+<th scope="col" style="width: 9%; text-align: right">Precio</th>
+<th scope="col" style="width: 6%; text-align: right">Desc %</th>
+<th scope="col" style="width: 10%; text-align: right">Importe</th>
+<th scope="col" style="width: 8%; text-align: right">Kg</th>
+<th scope="col" style="width: 7%; text-align: right">Metros</th>
+<th scope="col" style="width: 9%; text-align: right">Total</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: right; font-weight: 500">1</th><td>PL5204</td><td>Placa A36 1/4&quot;<div style="font-size: 11px; color: var(--mu)">2 Pz Placa 1/4&quot; x 1.22m x 2.44m = 297.68 kg ÷ 467.20 kg por hoja</div></td><td style="text-align: right">0.637158</td><td style="text-align: right">9,660.2900</td><td style="text-align: right">0.00</td><td style="text-align: right">6,155.13</td><td style="text-align: right">297.68</td><td style="text-align: right">3.89</td><td style="text-align: right; font-weight: 600">7,139.95</td></tr>
+<tr><th scope="row" style="text-align: right; font-weight: 500">2</th><td>SC04</td><td>Servicio de corte 1/4&quot;</td><td style="text-align: right">7.320000</td><td style="text-align: right">35.0000</td><td style="text-align: right">0.00</td><td style="text-align: right">256.20</td><td style="text-align: right">0.00</td><td style="text-align: right">0.00</td><td style="text-align: right; font-weight: 600">297.19</td></tr>
+<tr class="sel"><th scope="row" style="text-align: right; font-weight: 500">3</th><td>ANG-1414</td><td>Ángulo 1 1/4&quot; x 1/8&quot; (6.10 m)</td><td style="text-align: right">10.000000</td><td style="text-align: right">342.0000</td><td style="text-align: right">8.00 <span title="Autorizado" style="color:var(--ok)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span></td><td style="text-align: right">3,420.00</td><td style="text-align: right">97.60</td><td style="text-align: right">61.00</td><td style="text-align: right; font-weight: 600">3,768.84</td></tr>
+<tr><th scope="row" style="text-align: right; font-weight: 500">4</th><td>SOL-0214</td><td>Solera 2&quot; x 1/4&quot; (6.10 m)</td><td style="text-align: right">6.000000</td><td style="text-align: right">398.0000</td><td style="text-align: right">0.00</td><td style="text-align: right">2,388.00</td><td style="text-align: right">92.58</td><td style="text-align: right">36.60</td><td style="text-align: right; font-weight: 600">2,770.08</td></tr>
+<tr><th scope="row" style="text-align: right; font-weight: 500">5</th><td>PTR-2214</td><td>PTR 2&quot; x 2&quot; cal. 14 (6.10 m)</td><td style="text-align: right">4.000000</td><td style="text-align: right">489.0000</td><td style="text-align: right">5.00</td><td style="text-align: right">1,956.00</td><td style="text-align: right">56.61</td><td style="text-align: right">24.40</td><td style="text-align: right; font-weight: 600">2,155.51</td></tr>
+<tr><th scope="row" style="text-align: right; font-weight: 500">6</th><td>LAM-C18</td><td>Lámina negra cal. 18 4&apos; x 8&apos;</td><td style="text-align: right">3.000000</td><td style="text-align: right">1,145.0000</td><td style="text-align: right">0.00</td><td style="text-align: right">3,435.00</td><td style="text-align: right">79.80</td><td style="text-align: right">0.00</td><td style="text-align: right; font-weight: 600">3,984.60</td></tr>
+<tr><th scope="row" style="text-align: right; font-weight: 500">7</th><td>CAN-50</td><td>Candado latón 50 mm</td><td style="text-align: right">3.000000</td><td style="text-align: right">431.0345</td><td style="text-align: right">0.00</td><td style="text-align: right">1,293.10</td><td style="text-align: right">0.00</td><td style="text-align: right">0.00</td><td style="text-align: right; font-weight: 600">1,500.00</td></tr>
+<tr><th scope="row" style="text-align: right; font-weight: 500">8</th><td>MAL-CIC</td><td>Malla ciclónica rollo 20 m</td><td style="text-align: right">1.000000</td><td style="text-align: right">2,112.0690</td><td style="text-align: right">0.00</td><td style="text-align: right">2,112.07</td><td style="text-align: right">0.00</td><td style="text-align: right">0.00</td><td style="text-align: right; font-weight: 600">2,450.00</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+
+<aside style="flex: 0 0 370px; max-width: 370px; flex-basis: 370px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Resumen" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<h2 style="margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mu)">Resumen</h2>
+<div style="display: flex; justify-content: space-between"><span>Importe</span><span>$ 21,015.50</span></div>
+<div style="display: flex; justify-content: space-between"><span>Descuento</span><span>− $ 371.40</span></div>
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span>$ 20,644.10</span></div>
+<div style="display: flex; justify-content: space-between"><span>IVA 16%</span><span>$ 3,303.06</span></div>
+<div style="display: flex; justify-content: space-between; border-top: 2px solid var(--ln); padding-top: 10px; margin-top: 4px; align-items: baseline"><span style="font-weight: 700">TOTAL</span><span style="font-size: 30px; font-weight: 700; color: var(--ac)">$ 23,947.16</span></div>
+<div style="display: flex; justify-content: space-between; color: var(--mu); font-size: 13px"><span>Peso total</span><span>624.27 kg</span></div>
+<div style="display: flex; justify-content: space-between; color: var(--mu); font-size: 13px"><span>Partidas</span><span>8</span></div>
+</section>
+<section aria-label="Acciones" style="background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"></path></svg>Placas <span class="k" style="margin-left: auto">F5</span></button>
+<button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"></path></svg>Existencias <span class="k" style="margin-left: auto">^F5</span></button>
+<button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Documentos <span class="k" style="margin-left: auto">F2</span></button>
+<button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5"></path></svg>Nuevo <span class="k" style="margin-left: auto">F1</span></button>
+<button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Enviar a revisión <span class="k" style="margin-left: auto">^F11</span></button><button class="tb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M12 9l-6 6v6M12 9l6 6v6"></path></svg>Partir remisiones <span class="k" style="margin-left: auto">^F10</span></button><button class="tb" style="grid-column: span 2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h12l3 3v15H5z"></path><path d="M8 3v5h8V3M8 21v-7h8v7"></path></svg>Guardar <span class="k" style="margin-left: auto">F11</span></button>
+<button style="grid-column: span 2; min-height: 48px; background: var(--ac); color: var(--onac); border: 0; border-radius: 8px; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg>Guardar y exportar a Comercial <span class="k">F10</span></button>
+<button class="tb" style="grid-column: span 2; color: var(--tx)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Cancelar documento <span class="k" style="margin-left: auto">F12</span></button>
+</section>
+<section class="card" aria-label="Permisos" style="padding:12px 14px;font-size:12px;color:var(--mu);display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;gap:6px;align-items:center;color:var(--tx);font-weight:600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Rol Cajero</div>
+<div>El descuento (F7) queda bloqueado: si el cliente lo pide, usa «Enviar a revisión». Lo mismo si el crédito no alcanza.</div>
+<div>Supervisor: además ve la bandeja <span class="k">^F2</span>, autoriza y puede facturar o cancelar. Administrador: configuración y catálogos.</div>
+</section>
+</aside>
+</div>
+
+<footer style="background: var(--sf); border-top: 1px solid var(--ln); padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 12px; color: var(--mu)">
+<span style="display: flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="var(--ok)"></circle></svg>SQL conectado · adMetalesAlfa</span>
+<span style="display: flex; gap: 6px; align-items: center"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="var(--ok)"></circle></svg>SDK Comercial listo · Almacén 1</span>
+<span style="margin-left: auto">Del Ángel Tecnologías Informáticas</span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["claro","oscuro","contraste"],"default":"claro"},"$preview":{"width":1470,"height":1030}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tema = (this.state && this.state.tema) || this.props.tema || 'claro';
+    const set = (t) => () => this.setState({ tema: t });
+    return {
+      tema,
+      bClaro: tema === 'claro' ? 'tb on' : 'tb',
+      bOscuro: tema === 'oscuro' ? 'tb on' : 'tb',
+      bContraste: tema === 'contraste' ? 'tb on' : 'tb',
+      toClaro: set('claro'), toOscuro: set('oscuro'), toContraste: set('contraste')
+    };
+  }
+}
+</script>
+</body>
+</html>

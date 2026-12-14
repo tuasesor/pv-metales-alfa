@@ -91,3 +91,25 @@ public class PiezasYCostosPruebas
         Assert.Equal(8100m, V(h, new DateOnly(2027, 3, 1), new DateOnly(2027, 1, 1)));
     }
 }
+
+public class CapturaCantidadPruebas
+{
+    private static readonly decimal Kg = 467.20m, M = 6.10m;
+
+    [Fact]
+    public void Campos_segun_factores_del_producto()
+    {
+        Assert.Equal((true, true), MetalesAlfa.PV.Dominio.Placas.ConversionPiezas.CamposCaptura(Kg, M));   // placa: kg y metros
+        Assert.Equal((false, true), MetalesAlfa.PV.Dominio.Placas.ConversionPiezas.CamposCaptura(0, M));   // solo metros: omite kg
+        Assert.Equal((false, false), MetalesAlfa.PV.Dominio.Placas.ConversionPiezas.CamposCaptura(0, 0));  // candado: no se detiene
+    }
+
+    [Fact]
+    public void Recalcula_desde_cualquier_campo()
+    {
+        var R = MetalesAlfa.PV.Dominio.Placas.ConversionPiezas.Recalcular;
+        Assert.Equal((0.637158m, 297.68m, 3.887m), R(MetalesAlfa.PV.Dominio.Placas.CampoCantidad.Kilos, 297.68m, Kg, M));
+        Assert.Equal((0.5m, 233.60m, 3.05m), R(MetalesAlfa.PV.Dominio.Placas.CampoCantidad.Metros, 3.05m, Kg, M));
+        Assert.Equal((2m, 0m, 0m), R(MetalesAlfa.PV.Dominio.Placas.CampoCantidad.Piezas, 2m, 0m, 0m));
+    }
+}
