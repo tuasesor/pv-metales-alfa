@@ -1,0 +1,61 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:e="using:MetalesAlfa.PV.Ui.Estilos">
+  <!-- Paleta azul acero (igual a los diseños v5). Pv.R1 / Pv.R2 = renglones alternados tipo Excel. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Pv.Bg" Color="#EDF1F5"/>
+      <SolidColorBrush x:Key="Pv.Sf" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Pv.Sf2" Color="#F6F8FA"/>
+      <SolidColorBrush x:Key="Pv.Tx" Color="#14202B"/>
+      <SolidColorBrush x:Key="Pv.Mu" Color="#4A5866"/>
+      <SolidColorBrush x:Key="Pv.Ln" Color="#C5D0DB"/>
+      <SolidColorBrush x:Key="Pv.Ac" Color="#1F5F99"/>
+      <SolidColorBrush x:Key="Pv.Ac2" Color="#A85514"/>
+      <SolidColorBrush x:Key="Pv.Hb" Color="#1F3A55"/>
+      <SolidColorBrush x:Key="Pv.Ht" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Pv.R1" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Pv.R2" Color="#E6EEF7"/>
+      <SolidColorBrush x:Key="Pv.Sel" Color="#FFF1BF"/>
+      <SolidColorBrush x:Key="Pv.Ok" Color="#1E7A46"/>
+      <SolidColorBrush x:Key="Pv.Warn" Color="#A3361A"/>
+      <SolidColorBrush x:Key="Pv.OnAc" Color="#FFFFFF"/>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Pv.Bg" Color="#0E151C"/>
+      <SolidColorBrush x:Key="Pv.Sf" Color="#17212B"/>
+      <SolidColorBrush x:Key="Pv.Sf2" Color="#1D2934"/>
+      <SolidColorBrush x:Key="Pv.Tx" Color="#E6EDF3"/>
+      <SolidColorBrush x:Key="Pv.Mu" Color="#A3B3C2"/>
+      <SolidColorBrush x:Key="Pv.Ln" Color="#2E3D4B"/>
+      <SolidColorBrush x:Key="Pv.Ac" Color="#5BA3E0"/>
+      <SolidColorBrush x:Key="Pv.Ac2" Color="#F0A04B"/>
+      <SolidColorBrush x:Key="Pv.Hb" Color="#0A1F31"/>
+      <SolidColorBrush x:Key="Pv.Ht" Color="#E6EDF3"/>
+      <SolidColorBrush x:Key="Pv.R1" Color="#17212B"/>
+      <SolidColorBrush x:Key="Pv.R2" Color="#1F2D3A"/>
+      <SolidColorBrush x:Key="Pv.Sel" Color="#3D3510"/>
+      <SolidColorBrush x:Key="Pv.Ok" Color="#5CC98A"/>
+      <SolidColorBrush x:Key="Pv.Warn" Color="#FF8A65"/>
+      <SolidColorBrush x:Key="Pv.OnAc" Color="#0E151C"/>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="{x:Static e:Temas.Contraste}">
+      <SolidColorBrush x:Key="Pv.Bg" Color="#000000"/>
+      <SolidColorBrush x:Key="Pv.Sf" Color="#000000"/>
+      <SolidColorBrush x:Key="Pv.Sf2" Color="#000000"/>
+      <SolidColorBrush x:Key="Pv.Tx" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Pv.Mu" Color="#FFFF00"/>
+      <SolidColorBrush x:Key="Pv.Ln" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Pv.Ac" Color="#FFFF00"/>
+      <SolidColorBrush x:Key="Pv.Ac2" Color="#00FFFF"/>
+      <SolidColorBrush x:Key="Pv.Hb" Color="#FFFFFF"/>
+      <SolidColorBrush x:Key="Pv.Ht" Color="#000000"/>
+      <SolidColorBrush x:Key="Pv.R1" Color="#000000"/>
+      <SolidColorBrush x:Key="Pv.R2" Color="#222222"/>
+      <SolidColorBrush x:Key="Pv.Sel" Color="#003A66"/>
+      <SolidColorBrush x:Key="Pv.Ok" Color="#00FF66"/>
+      <SolidColorBrush x:Key="Pv.Warn" Color="#FF6666"/>
+      <SolidColorBrush x:Key="Pv.OnAc" Color="#000000"/>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

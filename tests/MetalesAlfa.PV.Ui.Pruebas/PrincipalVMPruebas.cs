@@ -1,0 +1,110 @@
+using MetalesAlfa.PV.Dominio.Autorizacion;
+using MetalesAlfa.PV.Dominio.Impuestos;
+using MetalesAlfa.PV.Dominio.Puertos;
+using MetalesAlfa.PV.Dominio.Seguridad;
+using MetalesAlfa.PV.Ui.VistasModelo;
+
+namespace MetalesAlfa.PV.Ui.Pruebas;
+
+public class PrincipalVMPruebas
+{
+    private static readonly ClienteComercial Cliente = new(458, "CL0458", "ESTRUCTURAS", "EHP980512AB1", "82000", 1, 95000, true);
+
+    private static PrincipalVM Nuevo(Rol rol = Rol.Cajero) =>
+        new(new ComercialDemo(), new UsuarioPV(5, "MARIA", rol, "05"), "CAJA-02", ResolutorIva.PorOmision, Cliente);
+
+    [Fact]
+    public async Task Placa_en_kg_se_convierte_a_fraccion_de_pieza()
+    {
+        var vm = Nuevo();
+        vm.CodigoCaptura = "pl5204";
+        Assert.True(await vm.BuscarProductoAsync());
+        Assert.Equal("PL5204", vm.CodigoCaptura);
+        Assert.True(vm.KilosHabilitado && vm.MetrosHabilitado);
+        vm.KilosCaptura = 297.68m;
+        Assert.Equal((0.637158m, 3.887m), (vm.CantidadCaptura, vm.MetrosCaptura));
+        vm.AgregarPartida();
+        Assert.Single(vm.Partidas);
+        Assert.Equal(6155.13m, vm.Documento.Importe);
+        Assert.Equal("", vm.CodigoCaptura);
+    }
+
+    [Theory]
+    [InlineData("PL5204", Rol.Cajero, new[] { CampoCaptura.Cantidad, CampoCaptura.Kilos, CampoCaptura.Metros, CampoCaptura.Agregar })]
+    [InlineData("ANG-1414", Rol.Cajero, new[] { CampoCaptura.Cantidad, CampoCaptura.Metros, CampoCaptura.Agregar })]
+    [InlineData("CAN-50", Rol.Cajero, new[] { CampoCaptura.Cantidad, CampoCaptura.Agregar })]
+    [InlineData("CAN-50", Rol.Supervisor, new[] { CampoCaptura.Cantidad, CampoCaptura.Descuento, CampoCaptura.Agregar })]
+    public async Task Enter_se_brinca_kg_y_metros_si_el_producto_no_los_maneja(string codigo, Rol rol, CampoCaptura[] esperado)
+    {
+        var vm = Nuevo(rol);
+        vm.CodigoCaptura = codigo;
+        await vm.BuscarProductoAsync();
+        var recorrido = new List<CampoCaptura>();
+        var c = CampoCaptura.Codigo;
+        do { c = vm.Siguiente(c); recorrido.Add(c); } while (c != CampoCaptura.Agregar);
+        Assert.Equal(esperado, recorrido);
+    }
+
+    [Fact]
+    public async Task Producto_inexistente_avisa_y_no_agrega()
+    {
+        var vm = Nuevo();
+        vm.CodigoCaptura = "NOEXISTE";
+        Assert.False(await vm.BuscarProductoAsync());
+        Assert.True(vm.MensajeEsError);
+        vm.AgregarPartida();
+        Assert.Empty(vm.Partidas);
+    }
+
+    [Fact]
+    public async Task Cajero_que_captura_descuento_solo_lo_solicita()
+    {
+        var vm = Nuevo();
+        vm.CodigoCaptura = "CAN-50";
+        await vm.BuscarProductoAsync();
+        vm.CantidadCaptura = 3;
+        vm.DescuentoCaptura = 10;
+        vm.AgregarPartida();
+        var p = vm.Documento.Partidas.Single();
+        Assert.Equal((10m, 0m), (p.DescuentoSolicitado.Puntos, p.Descuento.Puntos));
+        Assert.False(vm.PuedeDescontar);
+    }
+
+    [Fact]
+    public async Task Login_valida_campos_y_avisa_errores()
+    {
+        MetalesAlfa.PV.Dominio.Seguridad.UsuarioPV? entro = null;
+        var vm = new LoginVM((u, p, c) => u == "SUPERVISOR" ? Task.FromResult(new UsuarioPV(1, u, Rol.Administrador, "01"))
+                                                         : throw new InvalidOperationException("Usuario o contraseña incorrectos según Comercial."),
+                             ["CAJA-01", "CAJA-02"], "CAJA-02");
+        vm.Entro += (u, _) => entro = u;
+        await vm.EntrarAsync();
+        Assert.Equal("Escribe tu usuario de Comercial.", vm.Error);
+        vm.Usuario = "maria"; vm.Contrasena = "x";
+        await vm.EntrarAsync();
+        Assert.Contains("incorrectos", vm.Error);
+        Assert.Equal("", vm.Contrasena);
+        vm.Usuario = "supervisor";
+        await vm.EntrarAsync();
+        Assert.Equal(Rol.Administrador, entro!.Rol);
+    }
+}
+
+internal sealed class ComercialDemo : IConsultaComercial
+{
+    private static readonly Dictionary<string, ProductoComercial> P = new()
+    {
+        ["PL5204"] = new(10, "PL5204", "Placa 1/4\" 5x20 (153x6.1mt 467.2)", "PZA", false, 9660.29m, 16, 7613.2313m, 467.20m, 6.10m),
+        ["PL5208"] = new(11, "PL5208", "Placa 1/2\" 5x20 (153x6.1mt 934.4)", "PZA", false, 19120.00m, 16, 16671.67m, 934.40m, 6.10m),
+        ["SC04"] = new(20, "SC04", "Servicio de corte 1/4\"", "M", true, 35.00m, 16, null, 0, 0),
+        ["ANG-1414"] = new(30, "ANG-1414", "Ángulo 1 1/4\" x 1/8\" (6.10 m)", "PZA", false, 342.00m, 16, 298.40m, 0, 6.10m),
+        ["CAN-50"] = new(40, "CAN-50", "Candado latón 50 mm", "PZA", false, 431.0345m, 16, 305m, 0, 0),
+    };
+    public Task<ProductoComercial?> ProductoAsync(string c, int l, CancellationToken ct = default) => Task.FromResult(P.GetValueOrDefault(c));
+    public Task<ClienteComercial?> ClienteAsync(string c, CancellationToken ct = default) => Task.FromResult<ClienteComercial?>(null);
+    public Task<IReadOnlyList<ClienteComercial>> BuscarClientesAsync(string t, int m = 50, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<ClienteComercial>>([]);
+    public Task<CreditoCliente> CreditoAsync(int i, CancellationToken ct = default) => Task.FromResult(new CreditoCliente(95000, 23650));
+    public Task<IReadOnlyList<DireccionComercial>> DireccionesClienteAsync(int i, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<DireccionComercial>>([]);
+    public Task<DocumentoComercialEncontrado?> DocumentoPorReferenciaAsync(string c, string r, CancellationToken ct = default) => Task.FromResult<DocumentoComercialEncontrado?>(null);
+    public Task<IReadOnlyList<(string Codigo, string Nombre, decimal Costo)>> CostosActualesAsync(CancellationToken ct = default) => Task.FromResult<IReadOnlyList<(string, string, decimal)>>([]);
+}

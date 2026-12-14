@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Pantallas, estilos y lógica de presentación (AnyCPU para poder probarlas sin el SDK de 32 bits). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MetalesAlfa.PV.Dominio\MetalesAlfa.PV.Dominio.csproj" />
+    <ProjectReference Include="..\MetalesAlfa.PV.Datos\MetalesAlfa.PV.Datos.csproj" />
+    <ProjectReference Include="..\MetalesAlfa.PV.Comercial\MetalesAlfa.PV.Comercial.csproj" />
+  </ItemGroup>
+</Project>

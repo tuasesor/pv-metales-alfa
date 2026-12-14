@@ -45,3 +45,17 @@ La aplicación (fase 3) se compila como **x86** porque el SDK de Comercial es de
 - El costo para el descuento máximo sale del **catálogo propio** `pv_CostosProducto` (código, nombre, fecha, costo), no de Comercial.
   Carga inicial: copia de los costos actuales de Comercial; luego Excel (Código, Nombre, Fecha, Costo) o captura manual.
   Solo se consideran a partir de `Costos.ConsiderarDesde`; sin esa fecha o con costo 0 → "sin costo".
+
+## Fase 3 · Aplicación Avalonia
+| Proyecto | Qué es |
+|---|---|
+| `src/MetalesAlfa.PV.App` | Ejecutable **x86** (`PVMetalesAlfa.exe`), solo arranca la app. |
+| `src/MetalesAlfa.PV.Ui` | Pantallas Avalonia 12, estilos, temas (claro, oscuro y alto contraste), iconos y ViewModels. AnyCPU para poder probarla. |
+| `tests/MetalesAlfa.PV.Ui.Pruebas` | Pruebas de los ViewModels (captura, Enter inteligente, login). |
+| `tools/Capturas` | Genera PNG de las pantallas sin monitor: `dotnet run --project tools/Capturas -- capturas`. |
+
+Flujo de arranque: configuración de la caja (solo la primera vez o si el archivo es de otra PC) → crea/actualiza la base →
+inicio de sesión (usuario y contraseña de Comercial validados con el SDK, caja) → pantalla principal.
+Ventana mínima 1470×1030; diseñada a 1920×1080.
+
+Compilar y ejecutar en Windows: `dotnet run --project src/MetalesAlfa.PV.App` (requiere Comercial instalado para el SDK de 32 bits).

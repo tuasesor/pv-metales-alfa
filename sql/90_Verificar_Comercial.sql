@@ -45,3 +45,10 @@ SELECT v.Codigo FROM (VALUES ('PL5201'),('PL5202'),('PL5203'),('PL5204'),('PL520
     ('PL6212'),('PL6214'),('PL6216'),('PL6220'),('PL6224'),('PL6232'),('PL6240'),('PL6248'),
     ('SC01'),('SC02'),('SC03'),('SC04'),('SC05'),('SC06'),('SC08'),('SC10'),('SC12'),('SC14'),('SC16'),('SC20'),('SC24'),('SC32'),('SC40'),('SC48')) v(Codigo)
 WHERE NOT EXISTS (SELECT 1 FROM admProductos p WHERE p.CCODIGOPRODUCTO = v.Codigo);
+
+/* 7) Usuarios de Comercial para el inicio de sesión (como la v3: RepositorioAdminPAQ.dbo.CAC10000).
+      Confirmar el nombre de la columna del id del usuario; el POS acepta IDUSUARIO, CIDUSUARIO, ID o IDUSER. */
+SELECT c.name AS Columna, t.name AS Tipo
+FROM RepositorioAdminPAQ.sys.columns c JOIN RepositorioAdminPAQ.sys.types t ON t.user_type_id = c.user_type_id
+WHERE c.object_id = OBJECT_ID(N'RepositorioAdminPAQ.dbo.CAC10000') ORDER BY c.column_id;
+SELECT TOP 5 * FROM RepositorioAdminPAQ.dbo.CAC10000;

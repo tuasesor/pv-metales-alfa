@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MetalesAlfa.PV.Ui.VistasModelo"
+        xmlns:c="using:MetalesAlfa.PV.Ui.Controles"
+        x:Class="MetalesAlfa.PV.Ui.Vistas.VentanaLogin"
+        x:DataType="vm:LoginVM"
+        Title="PV Metales Alfa · Inicio de sesión"
+        Width="1000" Height="640" CanResize="False" WindowStartupLocation="CenterScreen">
+  <Grid ColumnDefinitions="420,*">
+    <Border Background="{DynamicResource Pv.Hb}" Padding="40">
+      <StackPanel VerticalAlignment="Center" Spacing="14">
+        <c:Icono Geometria="{StaticResource Ic.box}" Tamano="56" Foreground="{DynamicResource Pv.Ht}"/>
+        <TextBlock Text="PV Metales Alfa" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource Pv.Ht}"/>
+        <TextBlock Text="Punto de venta · v4.0" Foreground="{DynamicResource Pv.Ht}" Opacity="0.8"/>
+        <TextBlock Text="Entra con tu usuario de CONTPAQi Comercial. El agente y el rol se asignan en la configuración."
+                   TextWrapping="Wrap" Foreground="{DynamicResource Pv.Ht}" Opacity="0.8" Margin="0,24,0,0"/>
+      </StackPanel>
+    </Border>
+    <StackPanel Grid.Column="1" Margin="64,0" VerticalAlignment="Center" Spacing="16" MaxWidth="440">
+      <TextBlock Text="Inicio de sesión" FontSize="24" FontWeight="Bold"/>
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.user}" Tamano="14"/><TextBlock Text="Usuario" Classes="etiqueta"/></StackPanel>
+        <TextBox x:Name="TxtUsuario" Text="{Binding Usuario}" PlaceholderText="SUPERVISOR"/>
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.key}" Tamano="14"/><TextBlock Text="Contraseña" Classes="etiqueta"/></StackPanel>
+        <TextBox Text="{Binding Contrasena}" PasswordChar="●"/>
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.server}" Tamano="14"/><TextBlock Text="Caja" Classes="etiqueta"/></StackPanel>
+        <ComboBox ItemsSource="{Binding Cajas}" SelectedItem="{Binding Caja}" HorizontalAlignment="Stretch"/>
+      </StackPanel>
+      <TextBlock Text="{Binding Error}" Classes="aviso" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+      <Button Classes="primario" HorizontalAlignment="Stretch" IsDefault="True" Command="{Binding EntrarCommand}" IsEnabled="{Binding !Ocupado}">
+        <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.lock}"/><TextBlock Text="Entrar"/></StackPanel>
+      </Button>
+    </StackPanel>
+  </Grid>
+</Window>

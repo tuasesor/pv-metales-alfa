@@ -1,0 +1,157 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MetalesAlfa.PV.Ui.VistasModelo"
+        xmlns:c="using:MetalesAlfa.PV.Ui.Controles"
+        xmlns:e="using:MetalesAlfa.PV.Ui.Estilos"
+        x:Class="MetalesAlfa.PV.Ui.Vistas.VentanaPrincipal"
+        x:DataType="vm:PrincipalVM"
+        Title="PV Metales Alfa"
+        Width="1920" Height="1080" MinWidth="1470" MinHeight="1030"
+        WindowState="Maximized">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="F1" Command="{Binding NuevoCommand}"/>
+    <KeyBinding Gesture="F11" Command="{Binding GuardarCommand}"/>
+  </Window.KeyBindings>
+  <DockPanel>
+    <!-- ===== Encabezado ===== -->
+    <Border Classes="encabezado" DockPanel.Dock="Top">
+      <DockPanel>
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <c:Icono Geometria="{StaticResource Ic.box}" Tamano="26"/>
+          <StackPanel>
+            <TextBlock Text="PV Metales Alfa" FontSize="19" FontWeight="Bold"/>
+            <TextBlock Text="Punto de venta · v4.0" FontSize="11" Opacity="0.8"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="18" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.doc}"/><TextBlock Text="Folio"/><TextBlock Text="{Binding FolioTexto}" FontWeight="Bold"/></StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.user}"/><TextBlock Text="{Binding UsuarioTexto}"/></StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="4" x:Name="Tema">
+            <Button ToolTip.Tip="Tema claro" Command="{Binding CambiarTemaCommand}" CommandParameter="{x:Static e:TemaPV.Claro}"><c:Icono Geometria="{StaticResource Ic.sun}"/></Button>
+            <Button ToolTip.Tip="Tema oscuro" Command="{Binding CambiarTemaCommand}" CommandParameter="{x:Static e:TemaPV.Oscuro}"><c:Icono Geometria="{StaticResource Ic.moon}"/></Button>
+            <Button ToolTip.Tip="Alto contraste" Command="{Binding CambiarTemaCommand}" CommandParameter="{x:Static e:TemaPV.Contraste}"><c:Icono Geometria="{StaticResource Ic.contrast}"/></Button>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="40,0" VerticalAlignment="Center">
+          <Border Background="{DynamicResource Pv.Ac2}" CornerRadius="999" Padding="10,3">
+            <TextBlock Text="{Binding Estado}" FontWeight="Bold" FontSize="12" Foreground="#000000"/>
+          </Border>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ===== Barra de estado ===== -->
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Pv.Sf}" BorderBrush="{DynamicResource Pv.Ln}" BorderThickness="0,1,0,0" Padding="24,6">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Text="Del Ángel Tecnologías Informáticas" Classes="etiqueta"/>
+        <TextBlock Text="{Binding Mensaje}" Classes.aviso="{Binding MensajeEsError}" FontSize="13"/>
+      </DockPanel>
+    </Border>
+
+    <!-- ===== Panel derecho: resumen y acciones ===== -->
+    <ScrollViewer DockPanel.Dock="Right" Width="380" Margin="0,16,24,16" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="14">
+        <Border Classes="tarjeta" Padding="16">
+          <StackPanel Spacing="8">
+            <TextBlock Text="RESUMEN" Classes="etiqueta"/>
+            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Importe}"/><TextBlock Text="Importe"/></DockPanel>
+            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Descuento}"/><TextBlock Text="Descuento"/></DockPanel>
+            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Subtotal}"/><TextBlock Text="Subtotal"/></DockPanel>
+            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding Iva}"/><TextBlock Text="IVA"/></DockPanel>
+            <Border BorderBrush="{DynamicResource Pv.Ln}" BorderThickness="0,2,0,0" Padding="0,10,0,0">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Total}" FontSize="30" FontWeight="Bold" Foreground="{DynamicResource Pv.Ac}"/>
+                <TextBlock Text="TOTAL" FontWeight="Bold" VerticalAlignment="Center"/>
+              </DockPanel>
+            </Border>
+            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding PesoTotal}" Classes="etiqueta"/><TextBlock Text="Peso total" Classes="etiqueta"/></DockPanel>
+            <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding NumPartidas}" Classes="etiqueta"/><TextBlock Text="Partidas" Classes="etiqueta"/></DockPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="tarjeta" Padding="12">
+          <UniformGrid Columns="2" RowSpacing="6" ColumnSpacing="6">
+            <Button Command="{Binding NuevoCommand}" HorizontalAlignment="Stretch">
+              <DockPanel><TextBlock DockPanel.Dock="Right" Text="F1" Classes="tecla"/><StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.doc}"/><TextBlock Text="Nuevo"/></StackPanel></DockPanel>
+            </Button>
+            <Button Command="{Binding QuitarPartidaCommand}" HorizontalAlignment="Stretch">
+              <DockPanel><TextBlock DockPanel.Dock="Right" Text="Supr" Classes="tecla"/><StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.x}"/><TextBlock Text="Quitar partida"/></StackPanel></DockPanel>
+            </Button>
+            <Button Command="{Binding GuardarCommand}" HorizontalAlignment="Stretch">
+              <DockPanel><TextBlock DockPanel.Dock="Right" Text="F11" Classes="tecla"/><StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.save}"/><TextBlock Text="Guardar"/></StackPanel></DockPanel>
+            </Button>
+          </UniformGrid>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- ===== Centro: cliente, captura y partidas ===== -->
+    <Grid RowDefinitions="Auto,Auto,*" Margin="24,16,16,16" RowSpacing="14">
+      <Border Classes="tarjeta" Padding="14">
+        <Grid ColumnDefinitions="200,*,200" ColumnSpacing="12">
+          <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.user}" Tamano="14"/><TextBlock Text="Cliente" Classes="etiqueta"/><TextBlock Text="F3" Classes="tecla"/></StackPanel>
+            <TextBox Text="{Binding Cliente.Codigo, Mode=OneWay}" IsReadOnly="True"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.home}" Tamano="14"/><TextBlock Text="Razón social" Classes="etiqueta"/></StackPanel>
+            <TextBox Text="{Binding Cliente.RazonSocial, Mode=OneWay}" IsReadOnly="True"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.card}" Tamano="14"/><TextBlock Text="RFC" Classes="etiqueta"/></StackPanel>
+            <TextBox Text="{Binding Cliente.Rfc, Mode=OneWay}" IsReadOnly="True"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="1" Classes="tarjeta" Padding="14">
+        <Grid ColumnDefinitions="150,*,120,120,120,90,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.box}" Tamano="14"/><TextBlock Text="Código" Classes="etiqueta"/><TextBlock Text="F4" Classes="tecla"/></StackPanel>
+            <TextBox x:Name="TxtCodigo" Text="{Binding CodigoCaptura}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.note}" Tamano="14"/><TextBlock Text="Descripción" Classes="etiqueta"/></StackPanel>
+            <TextBox Text="{Binding DescripcionCaptura}" IsReadOnly="True" Focusable="False"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.calc}" Tamano="14"/><TextBlock Text="Cantidad" Classes="etiqueta"/></StackPanel>
+            <TextBox x:Name="TxtCantidad" Classes="num" Text="{Binding CantidadCaptura, StringFormat=N6}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="3" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.weight}" Tamano="14"/><TextBlock Text="Kg totales" Classes="etiqueta"/></StackPanel>
+            <TextBox x:Name="TxtKilos" Classes="num" Text="{Binding KilosCaptura, StringFormat=N2}" IsEnabled="{Binding KilosHabilitado}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="4" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.ruler}" Tamano="14"/><TextBlock Text="Metros tot." Classes="etiqueta"/></StackPanel>
+            <TextBox x:Name="TxtMetros" Classes="num" Text="{Binding MetrosCaptura, StringFormat=N3}" IsEnabled="{Binding MetrosHabilitado}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="5" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.pct}" Tamano="14"/><TextBlock Text="Desc. %" Classes="etiqueta"/><TextBlock Text="F7" Classes="tecla"/></StackPanel>
+            <TextBox x:Name="TxtDescuento" Classes="num" Text="{Binding DescuentoCaptura, StringFormat=N2}" IsEnabled="{Binding PuedeDescontar}" ToolTip.Tip="El cajero no aplica descuentos: usa «Enviar a revisión»."/>
+          </StackPanel>
+          <Button x:Name="BtnAgregar" Grid.Column="6" Classes="primario" VerticalAlignment="Bottom" Command="{Binding AgregarPartidaCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.plus}"/><TextBlock Text="Agregar"/></StackPanel>
+          </Button>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="2" Classes="tarjeta" ClipToBounds="True">
+        <DataGrid x:Name="Rejilla" ItemsSource="{Binding Partidas}" SelectedItem="{Binding PartidaSeleccionada}"
+                  c:Excel.Alternar="True" IsReadOnly="True" FontSize="13" AutoGenerateColumns="False" CanUserSortColumns="False" HeadersVisibility="Column">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="#" Binding="{Binding Numero}" Width="40"/>
+            <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="108"/>
+            <DataGridTextColumn Header="Descripción" Binding="{Binding Descripcion}" Width="*" MinWidth="200"/>
+            <DataGridTextColumn Header="Cantidad" Binding="{Binding Cantidad}" Width="96" CellStyleClasses="num"/>
+            <DataGridTextColumn Header="Precio" Binding="{Binding Precio}" Width="102" CellStyleClasses="num"/>
+            <DataGridTextColumn Header="Desc %" Binding="{Binding Descuento}" Width="66" CellStyleClasses="num"/>
+            <DataGridTextColumn Header="Importe" Binding="{Binding Importe}" Width="96" CellStyleClasses="num"/>
+            <DataGridTextColumn Header="Kg" Binding="{Binding Kilos}" Width="76" CellStyleClasses="num"/>
+            <DataGridTextColumn Header="Metros" Binding="{Binding Metros}" Width="72" CellStyleClasses="num"/>
+            <DataGridTextColumn Header="Total" Binding="{Binding Total}" Width="98" CellStyleClasses="num"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </Grid>
+  </DockPanel>
+</Window>

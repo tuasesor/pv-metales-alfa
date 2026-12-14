@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MetalesAlfa.PV.Ui.VistasModelo"
+        xmlns:c="using:MetalesAlfa.PV.Ui.Controles"
+        x:Class="MetalesAlfa.PV.Ui.Vistas.VentanaConfiguracion"
+        x:DataType="vm:ConfiguracionVM"
+        Title="PV Metales Alfa · Configuración de la caja"
+        Width="980" Height="760" CanResize="False" WindowStartupLocation="CenterScreen">
+  <DockPanel>
+    <Border Classes="encabezado" DockPanel.Dock="Top">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <c:Icono Geometria="{StaticResource Ic.gear}" Tamano="22"/>
+        <TextBlock Text="Configuración de esta caja" FontSize="19" FontWeight="Bold" VerticalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Pv.Sf}" BorderBrush="{DynamicResource Pv.Ln}" BorderThickness="0,1,0,0" Padding="24,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10">
+          <Button Command="{Binding ProbarCommand}" IsEnabled="{Binding !Ocupado}">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.link}"/><TextBlock Text="Probar conexión"/></StackPanel>
+          </Button>
+          <Button Classes="primario" Command="{Binding GuardarCommand}" IsEnabled="{Binding !Ocupado}" Padding="20,0">
+            <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.save}"/><TextBlock Text="Guardar y preparar base"/></StackPanel>
+          </Button>
+        </StackPanel>
+        <TextBlock Text="{Binding Mensaje}" Classes.aviso="{Binding MensajeEsError}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+      </DockPanel>
+    </Border>
+    <ScrollViewer>
+      <StackPanel Margin="24" Spacing="16">
+        <Border Classes="tarjeta" Padding="16">
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.server}"/><TextBlock Text="SQL Server" FontWeight="Bold"/></StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="10">
+              <StackPanel Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.server}" Tamano="14"/><TextBlock Text="Servidor\instancia" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding Servidor}"/>
+              </StackPanel>
+              <CheckBox Grid.Column="1" VerticalAlignment="Bottom" IsChecked="{Binding SeguridadIntegrada}" Content="Usar seguridad integrada de Windows"/>
+              <StackPanel Grid.Row="1" Spacing="4" IsEnabled="{Binding !SeguridadIntegrada}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.user}" Tamano="14"/><TextBlock Text="Usuario SQL (el que designa sistemas)" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding UsuarioSql}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4" IsEnabled="{Binding !SeguridadIntegrada}">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.key}" Tamano="14"/><TextBlock Text="Contraseña (se guarda cifrada en esta máquina)" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding Contrasena}" PasswordChar="●" PlaceholderText="Déjala vacía para conservar la actual"/>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <Border Classes="tarjeta" Padding="16">
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.layers}"/><TextBlock Text="Bases y empresa" FontWeight="Bold"/></StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="10">
+              <StackPanel Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.layers}" Tamano="14"/><TextBlock Text="Base del POS (se crea sola)" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding BasePV}"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.layers}" Tamano="14"/><TextBlock Text="Base de la empresa en Comercial" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding BaseComercial}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.doc}" Tamano="14"/><TextBlock Text="Ruta de la empresa (para el SDK)" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding RutaEmpresa}" PlaceholderText="C:\Compac\Empresas\adMetalesAlfa"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.card}" Tamano="14"/><TextBlock Text="Caja de esta máquina" Classes="etiqueta"/></StackPanel>
+                <TextBox Text="{Binding Caja}"/>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+        <Border Classes="tarjeta" Padding="16" IsVisible="{Binding PideElevadas}" BorderBrush="{DynamicResource Pv.Warn}" BorderThickness="2">
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.shield}"/><TextBlock Text="Usuario con permiso para crear la base (solo esta vez, no se guarda)" FontWeight="Bold"/></StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+              <TextBox Text="{Binding UsuarioElevado}" PlaceholderText="Usuario SQL con permiso"/>
+              <TextBox Grid.Column="1" Text="{Binding ContrasenaElevada}" PasswordChar="●" PlaceholderText="Contraseña"/>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
