@@ -5,7 +5,7 @@
         x:Class="MetalesAlfa.PV.Ui.Vistas.VentanaConfiguracion"
         x:DataType="vm:ConfiguracionVM"
         Title="PV Metales Alfa · Configuración de la caja"
-        Width="980" Height="760" CanResize="False" WindowStartupLocation="CenterScreen">
+        Width="980" Height="820" CanResize="False" WindowStartupLocation="CenterScreen">
   <DockPanel>
     <Border Classes="encabezado" DockPanel.Dock="Top">
       <StackPanel Orientation="Horizontal" Spacing="10">
@@ -23,7 +23,7 @@
             <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.save}"/><TextBlock Text="Guardar y preparar base"/></StackPanel>
           </Button>
         </StackPanel>
-        <TextBlock Text="{Binding Mensaje}" Classes.aviso="{Binding MensajeEsError}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+        <TextBlock Text="{Binding Mensaje}" Classes.aviso="{Binding MensajeEsError}" Classes.ok="{Binding !MensajeEsError}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
       </DockPanel>
     </Border>
     <ScrollViewer>
@@ -57,16 +57,13 @@
                 <TextBox Text="{Binding BasePV}"/>
               </StackPanel>
               <StackPanel Grid.Column="1" Spacing="4">
-                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.layers}" Tamano="14"/><TextBlock Text="Base de la empresa en Comercial" Classes="etiqueta"/></StackPanel>
-                <TextBox Text="{Binding BaseComercial}"/>
-              </StackPanel>
-              <StackPanel Grid.Row="1" Spacing="4">
-                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.doc}" Tamano="14"/><TextBlock Text="Ruta de la empresa (para el SDK)" Classes="etiqueta"/></StackPanel>
-                <TextBox Text="{Binding RutaEmpresa}" PlaceholderText="C:\Compac\Empresas\adMetalesAlfa"/>
-              </StackPanel>
-              <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4">
                 <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.card}" Tamano="14"/><TextBlock Text="Caja de esta máquina" Classes="etiqueta"/></StackPanel>
                 <TextBox Text="{Binding Caja}"/>
+              </StackPanel>
+              <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.home}" Tamano="14"/><TextBlock Text="Empresa de Comercial (se carga con «Probar conexión»)" Classes="etiqueta"/></StackPanel>
+                <ComboBox ItemsSource="{Binding Empresas}" SelectedItem="{Binding Empresa}" IsEnabled="{Binding HayEmpresas}" HorizontalAlignment="Stretch" PlaceholderText="Primero prueba la conexión"/>
+                <TextBlock Classes="etiqueta" Text="{Binding RutaEmpresa, StringFormat='Ruta para el SDK: {0}'}" IsVisible="{Binding RutaEmpresa, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
               </StackPanel>
             </Grid>
           </StackPanel>
@@ -79,6 +76,18 @@
               <TextBox Grid.Column="1" Text="{Binding ContrasenaElevada}" PasswordChar="●" PlaceholderText="Contraseña"/>
             </Grid>
           </StackPanel>
+        </Border>
+        <Border Classes="tarjeta" Padding="18" IsVisible="{Binding Listo}" BorderBrush="{DynamicResource Pv.Ok}" BorderThickness="2">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Classes="primario" VerticalAlignment="Center" Padding="20,0" Command="{Binding ContinuarCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.lock}"/><TextBlock Text="Continuar al inicio de sesión"/></StackPanel>
+            </Button>
+            <c:Icono DockPanel.Dock="Left" Geometria="{StaticResource Ic.check}" Tamano="40" Grosor="3" Foreground="{DynamicResource Pv.Ok}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Configuración guardada" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Pv.Ok}"/>
+              <TextBlock Text="{Binding Resumen}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </DockPanel>
         </Border>
       </StackPanel>
     </ScrollViewer>

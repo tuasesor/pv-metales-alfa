@@ -39,6 +39,10 @@
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="TextWrapping" Value="Wrap"/>
   </Style>
+  <Style Selector="TextBlock.ok">
+    <Setter Property="Foreground" Value="{DynamicResource Pv.Ok}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
   <Style Selector="Button.primario">
     <Setter Property="Background" Value="{DynamicResource Pv.Ac}"/>
     <Setter Property="Foreground" Value="{DynamicResource Pv.OnAc}"/>

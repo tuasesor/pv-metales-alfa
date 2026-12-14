@@ -114,6 +114,12 @@ public sealed partial class PrincipalVM : ObservableObject
         return true;
     }
 
+    partial void OnCodigoCapturaChanged(string value)
+    {
+        var m = value.ToUpperInvariant();
+        if (m != value) CodigoCaptura = m;
+    }
+
     partial void OnCantidadCapturaChanged(decimal value) => Recalcular(CampoCantidad.Piezas);
     partial void OnKilosCapturaChanged(decimal value) => Recalcular(CampoCantidad.Kilos);
     partial void OnMetrosCapturaChanged(decimal value) => Recalcular(CampoCantidad.Metros);

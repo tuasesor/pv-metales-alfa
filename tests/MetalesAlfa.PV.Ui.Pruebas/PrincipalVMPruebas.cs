@@ -81,12 +81,49 @@ public class PrincipalVMPruebas
         await vm.EntrarAsync();
         Assert.Equal("Escribe tu usuario de Comercial.", vm.Error);
         vm.Usuario = "maria"; vm.Contrasena = "x";
+        Assert.Equal("MARIA", vm.Usuario);
         await vm.EntrarAsync();
         Assert.Contains("incorrectos", vm.Error);
         Assert.Equal("", vm.Contrasena);
         vm.Usuario = "supervisor";
         await vm.EntrarAsync();
         Assert.Equal(Rol.Administrador, entro!.Rol);
+    }
+}
+
+public class ConfiguracionVMPruebas
+{
+    private static ConfiguracionVM Nuevo(Func<Task<MetalesAlfa.PV.Datos.Migraciones.ResultadoMigracion>>? guardar = null) => new(null,
+        (_, _) => Task.FromResult<IReadOnlyList<MetalesAlfa.PV.Ui.Servicios.EmpresaComercial>>(
+            [new("METALES ALFA", @"C:\Compac\Empresas\adMetalesAlfa"), new("PRUEBAS", @"C:\Compac\Empresas\adPruebas")]),
+        (_, _, _, _) => guardar is null ? Task.FromResult(new MetalesAlfa.PV.Datos.Migraciones.ResultadoMigracion(true, 0, 3, ["1", "2", "3"])) : guardar())
+    { UsuarioSql = "sa", RutaEmpresa = "" };
+
+    [Fact]
+    public async Task No_guarda_sin_empresa_y_la_carga_de_CompacWAdmin()
+    {
+        var vm = Nuevo();
+        await vm.GuardarAsync();
+        Assert.True(vm.MensajeEsError);
+        Assert.False(vm.Listo);
+        await vm.ProbarAsync();
+        Assert.Equal("adMetalesAlfa", vm.Empresa!.Base);   // coincide con la base por omisión
+        Assert.Equal(@"C:\Compac\Empresas\adMetalesAlfa", vm.RutaEmpresa);
+        await vm.GuardarAsync();
+        Assert.True(vm.Listo);
+        Assert.Contains("creada", vm.Resumen);
+    }
+
+    [Fact]
+    public async Task Sin_permiso_pide_credenciales_elevadas_una_vez()
+    {
+        var vm = Nuevo(() => throw new MetalesAlfa.PV.Datos.Migraciones.RequierePermisosException("Sin permiso", new Exception()));
+        await vm.ProbarAsync();
+        vm.Caja = "caja-03";
+        Assert.Equal("CAJA-03", vm.Caja);
+        await vm.GuardarAsync();
+        Assert.True(vm.PideElevadas);
+        Assert.False(vm.Listo);
     }
 }
 

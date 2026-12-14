@@ -18,6 +18,8 @@ public sealed class ErrorSdkException(int codigo, string funcion, string mensaje
     : Exception($"{funcion}: {mensaje} (código {codigo})")
 {
     public int Codigo { get; } = codigo;
+    public string Funcion { get; } = funcion;
+    public string MensajeSdk { get; } = mensaje;
 }
 
 /// <summary>Todo lo que el POS le pide al SDK. La implementación real corre en un solo hilo; en pruebas se usa un falso.</summary>
@@ -90,10 +92,26 @@ public sealed class SdkComercial : ISdkComercial, IDisposable
                           ?? throw new InvalidOperationException("CONTPAQi Comercial no está instalado en esta computadora.");
         var binarios = llave.GetValue("DIRECTORIOBASE") as string
                        ?? throw new InvalidOperationException("No se encontró DIRECTORIOBASE de Comercial en el registro.");
+        if (string.IsNullOrWhiteSpace(rutaEmpresa))
+            throw new InvalidOperationException("Falta la ruta de la empresa de Comercial en la configuración de la caja.");
         Mgw.SetCurrentDirectory(binarios);
-        // fInicioSesionSDK no regresa código: la validación del usuario la hace fSetNombrePAQ.
+        Mgw.SetDllDirectory(binarios);
+        if (_sesion)
+        {
+            // Reintento o cambio de usuario: cerrar la sesión anterior antes de validar otra vez.
+            Mgw.fCierraEmpresa();
+            Mgw.fTerminaSDK();
+            _sesion = false;
+        }
+        // Como la v3: fInicioSesionSDK no regresa código; la validación del usuario la hace fSetNombrePAQ.
         Mgw.fInicioSesionSDK(usuario, contrasena);
-        Ok(Mgw.fSetNombrePAQ(NombrePaq), "fSetNombrePAQ");
+        var error = Mgw.fSetNombrePAQ(NombrePaq);
+        if (error != 0)
+        {
+            var msg = Mensaje(error);
+            Mgw.fTerminaSDK();
+            throw new ErrorSdkException(error, "fSetNombrePAQ", msg);
+        }
         _sesion = true;
         Ok(Mgw.fAbreEmpresa(rutaEmpresa), "fAbreEmpresa");
     });

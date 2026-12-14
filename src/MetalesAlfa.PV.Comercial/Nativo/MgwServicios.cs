@@ -71,6 +71,9 @@ internal static class Mgw
     [DllImport("kernel32.dll", CharSet = CharSet.Ansi, EntryPoint = "SetCurrentDirectoryA")]
     public static extern int SetCurrentDirectory(string ruta);
 
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, EntryPoint = "SetDllDirectoryW")]
+    public static extern bool SetDllDirectory(string ruta);
+
     [DllImport(Dll, CallingConvention = Cc, CharSet = Cs)] public static extern void fInicioSesionSDK(string usuario, string contrasena);
     [DllImport(Dll, CallingConvention = Cc, CharSet = Cs)] public static extern int fSetNombrePAQ(string nombrePaq);
     [DllImport(Dll, CallingConvention = Cc, CharSet = Cs)] public static extern void fTerminaSDK();

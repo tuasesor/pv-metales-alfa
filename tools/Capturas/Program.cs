@@ -52,8 +52,12 @@ foreach (var tema in new[] { TemaPV.Claro, TemaPV.Oscuro })
     Guardar(login, $"login_{tema}");
 }
 Temas.Aplicar(TemaPV.Claro);
-var cfgVm = new ConfiguracionVM(null, (_, _) => Task.CompletedTask, (_, _, _, _) => Task.CompletedTask)
-{ UsuarioSql = "pv_metales", PideElevadas = true, Mensaje = "El usuario SQL configurado no puede crear la base PV_MetalesAlfa. Escribe una vez un usuario con permiso (no se guarda).", MensajeEsError = true };
+var cfgVm = new ConfiguracionVM(null,
+    (_, _) => Task.FromResult<IReadOnlyList<MetalesAlfa.PV.Ui.Servicios.EmpresaComercial>>([new("METALES ALFA", @"C:\Compac\Empresas\adMetalesAlfa"), new("PRUEBAS", @"C:\Compac\Empresas\adPruebas")]),
+    (_, _, _, _) => Task.FromResult(new MetalesAlfa.PV.Datos.Migraciones.ResultadoMigracion(true, 0, 3, ["0001", "0002", "0003"])))
+{ UsuarioSql = "pv_metales" };
+await cfgVm.ProbarAsync();
+await cfgVm.GuardarAsync();
 Guardar(new VentanaConfiguracion { DataContext = cfgVm }, "configuracion_claro");
 
 void Guardar(Window w, string nombre)

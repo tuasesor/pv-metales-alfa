@@ -48,6 +48,8 @@ internal sealed class Arranque(IClassicDesktopStyleApplicationLifetime vida) : I
     {
         var cfg = _pv.LeerConfiguracion(out var motivo);
         if (cfg is null) { MostrarConfiguracion(motivo); return; }
+        if (string.IsNullOrWhiteSpace(cfg.RutaEmpresaComercial))
+        { MostrarConfiguracion("Falta elegir la empresa de Comercial: usa «Probar conexión» y elígela de la lista."); return; }
         _pv.Usar(cfg);
         try { await _pv.PrepararBaseAsync(); }
         catch (Exception ex) { MostrarConfiguracion("No se pudo preparar la base del POS: " + ex.Message); return; }
@@ -56,7 +58,8 @@ internal sealed class Arranque(IClassicDesktopStyleApplicationLifetime vida) : I
 
     private void MostrarConfiguracion(string? aviso)
     {
-        var vm = new ConfiguracionVM(null, _pv.ProbarAsync, _pv.GuardarYPrepararAsync) { Mensaje = aviso, MensajeEsError = aviso is not null };
+        var actual = _pv.Almacen.Existe ? _pv.LeerConfiguracion(out _) : null;
+        var vm = new ConfiguracionVM(actual, _pv.ProbarAsync, _pv.GuardarYPrepararAsync) { Mensaje = aviso, MensajeEsError = aviso is not null };
         var w = new VentanaConfiguracion { DataContext = vm };
         vm.Guardada += async () => { await MostrarLoginAsync(); w.Close(); };
         w.Closed += (_, _) => { if (vida.MainWindow == w) vida.Shutdown(); };
@@ -69,6 +72,7 @@ internal sealed class Arranque(IClassicDesktopStyleApplicationLifetime vida) : I
         var vm = new LoginVM(_pv.IniciarSesionAsync, cajas, _pv.Conexiones!.Configuracion.Caja);
         var w = new VentanaLogin { DataContext = vm };
         vm.Entro += async (u, caja) => { await MostrarPrincipalAsync(u, caja); w.Close(); };
+        vm.PideConfiguracion += () => { MostrarConfiguracion(null); w.Close(); };
         w.Closed += (_, _) => { if (vida.MainWindow == w) vida.Shutdown(); };
         Mostrar(w);
     }

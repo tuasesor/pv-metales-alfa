@@ -34,6 +34,9 @@
       <Button Classes="primario" HorizontalAlignment="Stretch" IsDefault="True" Command="{Binding EntrarCommand}" IsEnabled="{Binding !Ocupado}">
         <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.lock}"/><TextBlock Text="Entrar"/></StackPanel>
       </Button>
+      <Button HorizontalAlignment="Center" Background="Transparent" Command="{Binding AbrirConfiguracionCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.gear}" Tamano="14"/><TextBlock Text="Configuración de la caja" FontSize="13"/></StackPanel>
+      </Button>
     </StackPanel>
   </Grid>
 </Window>

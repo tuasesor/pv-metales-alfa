@@ -18,6 +18,17 @@ public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>
     [ObservableProperty] public partial bool Ocupado { get; set; }
 
     public event Action<UsuarioPV, string>? Entro;
+    public event Action? PideConfiguracion;
+
+    [RelayCommand]
+    public void AbrirConfiguracion() => PideConfiguracion?.Invoke();
+
+    /// <summary>Los usuarios de Comercial van en mayúsculas.</summary>
+    partial void OnUsuarioChanged(string value)
+    {
+        var m = value.ToUpperInvariant();
+        if (m != value) Usuario = m;
+    }
 
     [RelayCommand]
     public async Task EntrarAsync()
