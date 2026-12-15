@@ -69,7 +69,7 @@ internal sealed class Arranque(IClassicDesktopStyleApplicationLifetime vida) : I
     private async Task MostrarLoginAsync()
     {
         var cajas = await _pv.CajasAsync();
-        var vm = new LoginVM(_pv.IniciarSesionAsync, cajas, _pv.Conexiones!.Configuracion.Caja);
+        var vm = new LoginVM(_pv.IniciarSesionAsync, cajas, _pv.Conexiones!.Configuracion.Caja, _pv.VerificarClaveSoporte);
         var w = new VentanaLogin { DataContext = vm };
         vm.Entro += async (u, caja) => { await MostrarPrincipalAsync(u, caja); w.Close(); };  // si falla, el login muestra el error
         vm.PideConfiguracion += () => { MostrarConfiguracion(null); w.Close(); };
@@ -91,6 +91,12 @@ internal sealed class Arranque(IClassicDesktopStyleApplicationLifetime vida) : I
         var w = new VentanaPrincipal { DataContext = vm };
         w.Closed += (_, _) => vida.Shutdown();
         Mostrar(w);
+        // El primer Administrador que entra puede cambiar la clave de soporte inicial.
+        if (usuario.Rol == Rol.Administrador && _pv.ClaveSoporteEsPorOmision)
+        {
+            var cvm = new ClaveSoporteVM(_pv.CambiarClaveSoporteAsync);
+            await new VentanaClaveSoporte { DataContext = cvm }.ShowDialog(w);
+        }
     }
 
     private void Mostrar(Window w)

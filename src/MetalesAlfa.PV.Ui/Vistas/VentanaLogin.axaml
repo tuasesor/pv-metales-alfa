@@ -5,7 +5,7 @@
         x:Class="MetalesAlfa.PV.Ui.Vistas.VentanaLogin"
         x:DataType="vm:LoginVM"
         Title="PV Metales Alfa · Inicio de sesión"
-        Width="1000" Height="640" CanResize="False" WindowStartupLocation="CenterScreen">
+        Width="1000" Height="700" CanResize="False" WindowStartupLocation="CenterScreen">
   <Grid ColumnDefinitions="420,*">
     <Border Background="{DynamicResource Pv.Hb}" Padding="40">
       <StackPanel VerticalAlignment="Center" Spacing="14">
@@ -40,8 +40,19 @@
       <Button Classes="primario" HorizontalAlignment="Stretch" IsDefault="True" Command="{Binding EntrarCommand}">
         <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.lock}"/><TextBlock Text="Entrar"/></StackPanel>
       </Button>
+      <Border Classes="tarjeta" Padding="12" IsVisible="{Binding MostrarSoporte}">
+        <StackPanel Spacing="6">
+          <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.shield}" Tamano="14"/><TextBlock Text="Clave de soporte" Classes="etiqueta"/></StackPanel>
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBox Text="{Binding ClaveSoporteTexto}" PasswordChar="●" IsEnabled="{Binding Libre}"/>
+            <Button Grid.Column="1" Command="{Binding AbrirConSoporteCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.gear}" Tamano="14"/><TextBlock Text="Abrir configuración"/></StackPanel>
+            </Button>
+          </Grid>
+        </StackPanel>
+      </Border>
       <Button HorizontalAlignment="Center" Background="Transparent" Command="{Binding AbrirConfiguracionCommand}">
-        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.gear}" Tamano="14"/><TextBlock Text="Configuración de la caja (solo Administrador)" FontSize="13"/></StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.gear}" Tamano="14"/><TextBlock Text="Configuración de la caja (Administrador o clave de soporte)" FontSize="13"/></StackPanel>
       </Button>
     </StackPanel>
   </Grid>

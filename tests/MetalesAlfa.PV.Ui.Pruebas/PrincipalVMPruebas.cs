@@ -192,3 +192,60 @@ internal sealed class ComercialDemo : IConsultaComercial
     public Task<DocumentoComercialEncontrado?> DocumentoPorReferenciaAsync(string c, string r, CancellationToken ct = default) => Task.FromResult<DocumentoComercialEncontrado?>(null);
     public Task<IReadOnlyList<(string Codigo, string Nombre, decimal Costo)>> CostosActualesAsync(CancellationToken ct = default) => Task.FromResult<IReadOnlyList<(string, string, decimal)>>([]);
 }
+
+public class ClaveSoportePruebas
+{
+    [Fact]
+    public void Crea_y_verifica_hash_sin_guardar_la_clave()
+    {
+        var h = MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Crear("Prueba2026xyz");
+        Assert.DoesNotContain("Prueba2026xyz", h);
+        Assert.True(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Verificar("Prueba2026xyz", h));
+        Assert.False(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Verificar("prueba2026xyz", h));
+        Assert.False(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Verificar("x", "basura"));
+        Assert.NotNull(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Revisar("corta1", "corta1"));
+        Assert.NotNull(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Revisar("SoloLetrasLargas", "SoloLetrasLargas"));
+        Assert.NotNull(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Revisar("Prueba2026xyz", "Prueba2026xy"));
+        Assert.Null(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Revisar("Prueba2026xyz", "Prueba2026xyz"));
+    }
+
+    /// <summary>La clave inicial no está en el repositorio: se prueba solo si se da en PV_CLAVE_SOPORTE.</summary>
+    [Fact]
+    public void El_hash_inicial_corresponde_a_la_clave_entregada()
+    {
+        var clave = Environment.GetEnvironmentVariable("PV_CLAVE_SOPORTE");
+        if (string.IsNullOrEmpty(clave)) return;
+        Assert.True(MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Verificar(clave, MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.HashPorOmision));
+    }
+
+    [Fact]
+    public async Task Login_abre_configuracion_con_clave_de_soporte()
+    {
+        var abrio = false;
+        var vm = new LoginVM((u, p, c) => throw new InvalidOperationException("sin conexión"), ["CAJA-01"], "CAJA-01",
+                             clave => clave == "Soporte2026ok");
+        vm.PideConfiguracion += () => abrio = true;
+        await vm.AbrirConfiguracionAsync();          // sin usuario: muestra la clave de soporte
+        Assert.True(vm.MostrarSoporte);
+        vm.ClaveSoporteTexto = "mala";
+        await vm.AbrirConSoporteAsync();
+        Assert.False(abrio); Assert.Contains("incorrecta", vm.Error);
+        vm.ClaveSoporteTexto = "Soporte2026ok";
+        await vm.AbrirConSoporteAsync();
+        Assert.True(abrio); Assert.Equal("", vm.ClaveSoporteTexto);
+    }
+
+    [Fact]
+    public async Task Cambio_de_clave_valida_y_cierra()
+    {
+        string? guardada = null; bool? cerro = null;
+        var vm = new ClaveSoporteVM(c => { guardada = c; return Task.CompletedTask; });
+        vm.Cerrar += c => cerro = c;
+        vm.Nueva = "corta"; vm.Confirmacion = "corta";
+        await vm.GuardarAsync();
+        Assert.NotNull(vm.Error); Assert.Null(guardada);
+        vm.Nueva = "NuevaClave2027"; vm.Confirmacion = "NuevaClave2027";
+        await vm.GuardarAsync();
+        Assert.Equal("NuevaClave2027", guardada); Assert.True(cerro);
+    }
+}

@@ -10,7 +10,8 @@ namespace MetalesAlfa.PV.Ui.VistasModelo;
 /// Mientras valida, toda la ventana queda bloqueada y muestra en qué paso va.
 /// La configuración de la caja solo la abre un Administrador (valida usuario y contraseña con Comercial).
 /// </summary>
-public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>> iniciar, IEnumerable<string> cajas, string cajaPorOmision)
+public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>> iniciar, IEnumerable<string> cajas, string cajaPorOmision,
+                                    Func<string, bool>? verificarSoporte = null)
     : ObservableObject
 {
     public ObservableCollection<string> Cajas { get; } = new(cajas);
@@ -20,10 +21,13 @@ public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>
     [ObservableProperty] public partial string? Caja { get; set; } = cajaPorOmision;
     [ObservableProperty] public partial string? Error { get; set; }
     [ObservableProperty] public partial string? Estado { get; set; }
+    [ObservableProperty] public partial bool MostrarSoporte { get; set; }
+    [ObservableProperty] public partial string ClaveSoporteTexto { get; set; } = "";
+    private int _fallosSoporte;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Libre))]
-    [NotifyCanExecuteChangedFor(nameof(EntrarCommand), nameof(AbrirConfiguracionCommand))]
+    [NotifyCanExecuteChangedFor(nameof(EntrarCommand), nameof(AbrirConfiguracionCommand), nameof(AbrirConSoporteCommand))]
     public partial bool Ocupado { get; set; }
 
     public bool Libre => !Ocupado;
@@ -75,7 +79,12 @@ public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>
     {
         Error = null;
         if (string.IsNullOrWhiteSpace(Usuario) || Contrasena.Length == 0)
-        { Error = "Para cambiar la configuración escribe el usuario y la contraseña de un Administrador."; return; }
+        {
+            // Sin Administrador a la mano: se puede abrir con la clave de soporte.
+            MostrarSoporte = true;
+            Error = "Escribe arriba el usuario y la contraseña de un Administrador, o usa la clave de soporte.";
+            return;
+        }
         Ocupado = true;
         try
         {
@@ -87,5 +96,30 @@ public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>
         }
         catch (Exception ex) { Error = ex.Message; }
         finally { Ocupado = false; Estado = null; Contrasena = ""; }
+    }
+
+    /// <summary>Abre la configuración con la clave de soporte (funciona aunque la base no conecte).</summary>
+    [RelayCommand(CanExecute = nameof(Libre))]
+    public async Task AbrirConSoporteAsync()
+    {
+        Error = null;
+        if (verificarSoporte is null) { Error = "La clave de soporte no está disponible."; return; }
+        Ocupado = true;
+        try
+        {
+            Estado = "Verificando clave de soporte…";
+            var ok = await Task.Run(() => verificarSoporte(ClaveSoporteTexto));   // PBKDF2 tarda un poco
+            if (!ok)
+            {
+                _fallosSoporte++;
+                await Task.Delay(Math.Min(_fallosSoporte, 5) * 1000);         // frena intentos repetidos
+                Error = "Clave de soporte incorrecta.";
+                return;
+            }
+            _fallosSoporte = 0;
+            MostrarSoporte = false;
+            PideConfiguracion?.Invoke();
+        }
+        finally { Ocupado = false; Estado = null; ClaveSoporteTexto = ""; }
     }
 }

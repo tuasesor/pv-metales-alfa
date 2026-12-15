@@ -22,6 +22,8 @@ public sealed record ConfiguracionCaja
     public string RutaEmpresaComercial { get; init; } = "";
     public string Caja { get; init; } = "CAJA-01";
     public bool CifrarConexion { get; init; }
+    /// <summary>Copia local del hash de la clave de soporte (sirve aunque la base no conecte). Se sincroniza con pv_Configuracion.</summary>
+    public string ClaveSoporteHash { get; init; } = ClaveSoporte.HashPorOmision;
 }
 
 public interface IProtectorSecretos

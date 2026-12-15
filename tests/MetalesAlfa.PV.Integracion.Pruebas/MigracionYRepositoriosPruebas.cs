@@ -56,6 +56,18 @@ public class MigracionYRepositoriosPruebas(BaseDePruebas bd) : IClassFixture<Bas
     }
 
     [ConSqlFact]
+    public async Task Clave_de_soporte_inicial_y_cambio()
+    {
+        var repo = new CatalogosRepositorio(bd.ConexionPV);
+        var h = await repo.ValorAsync("Soporte.ClaveHash");
+        Assert.True(h == MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.HashPorOmision || h!.StartsWith("pbkdf2-sha256$"));
+        var nuevo = MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.Crear("Integracion2026");
+        await repo.GuardarValorAsync("Soporte.ClaveHash", nuevo);
+        Assert.Equal(nuevo, await repo.ValorAsync("Soporte.ClaveHash"));
+        await repo.GuardarValorAsync("Soporte.ClaveHash", MetalesAlfa.PV.Datos.Configuracion.ClaveSoporte.HashPorOmision);
+    }
+
+    [ConSqlFact]
     public async Task Catalogos_importados_de_los_XML()
     {
         var repo = new CatalogosRepositorio(bd.ConexionPV);

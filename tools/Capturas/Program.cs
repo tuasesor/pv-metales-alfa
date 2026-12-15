@@ -56,6 +56,10 @@ var esperando = new TaskCompletionSource<UsuarioPV>();
 var loginOcupado = new LoginVM((_, _, _) => esperando.Task, ["CAJA-01", "CAJA-02"], "CAJA-02") { Usuario = "SUPERVISOR", Contrasena = "x" };
 _ = loginOcupado.EntrarAsync();
 Guardar(new VentanaLogin { DataContext = loginOcupado }, "login_validando");
+var loginSoporte = new LoginVM((_, _, _) => Task.FromResult(new UsuarioPV(1, "X", Rol.Cajero, "01")), ["CAJA-01"], "CAJA-01", _ => false);
+await loginSoporte.AbrirConfiguracionAsync();
+Guardar(new VentanaLogin { DataContext = loginSoporte }, "login_soporte");
+Guardar(new VentanaClaveSoporte { DataContext = new ClaveSoporteVM(_ => Task.CompletedTask) }, "clave_soporte");
 var cfgVm = new ConfiguracionVM(null,
     (_, _) => Task.FromResult<IReadOnlyList<MetalesAlfa.PV.Ui.Servicios.EmpresaComercial>>([new("METALES ALFA", @"C:\Compac\Empresas\adMetalesAlfa"), new("PRUEBAS", @"C:\Compac\Empresas\adPruebas")]),
     (_, _, _, _) => Task.FromResult(new MetalesAlfa.PV.Datos.Migraciones.ResultadoMigracion(true, 0, 3, ["0001", "0002", "0003"])))

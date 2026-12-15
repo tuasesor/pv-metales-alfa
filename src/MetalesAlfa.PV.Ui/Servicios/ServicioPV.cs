@@ -113,6 +113,38 @@ public sealed class ServicioPV : IDisposable
         return await new MigradorBase(f.Cadena("master"), f.Cadena(cfg.BasePV), cfg.BasePV, cfg.Caja).AsegurarAsync(elevada);
     }
 
+    // ---------- Clave de soporte ----------
+    public const string ClaveSoporteBD = "Soporte.ClaveHash";
+
+    private string HashSoporteLocal => (Conexiones?.Configuracion ?? (Almacen.Existe ? SinFallar(() => Almacen.Leer()) : null))?.ClaveSoporteHash
+                                       ?? ClaveSoporte.HashPorOmision;
+
+    private static T? SinFallar<T>(Func<T?> f) where T : class { try { return f(); } catch { return null; } }
+
+    /// <summary>Funciona sin base: usa la copia local del hash.</summary>
+    public bool VerificarClaveSoporte(string clave) => ClaveSoporte.Verificar(clave, HashSoporteLocal);
+
+    public bool ClaveSoporteEsPorOmision => ClaveSoporte.EsPorOmision(HashSoporteLocal);
+
+    /// <summary>Trae el hash de la base a esta caja (otro Administrador pudo cambiarlo en otra caja).</summary>
+    public async Task SincronizarClaveSoporteAsync()
+    {
+        var f = Conexiones;
+        if (f is null) return;
+        var bd = await new CatalogosRepositorio(f.PV).ValorAsync(ClaveSoporteBD);
+        if (string.IsNullOrWhiteSpace(bd) || bd == f.Configuracion.ClaveSoporteHash) return;
+        Usar(Almacen.Guardar(f.Configuracion with { ClaveSoporteHash = bd }, null));
+    }
+
+    /// <summary>La cambia en la base (para todas las cajas) y en la copia local.</summary>
+    public async Task CambiarClaveSoporteAsync(string nueva)
+    {
+        var f = Conexiones ?? throw new InvalidOperationException("Falta la configuración de la caja.");
+        var hash = ClaveSoporte.Crear(nueva);
+        await new CatalogosRepositorio(f.PV).GuardarValorAsync(ClaveSoporteBD, hash, "Hash de la clave de soporte (no editar a mano)");
+        Usar(Almacen.Guardar(f.Configuracion with { ClaveSoporteHash = hash }, null));
+    }
+
     public async Task<IReadOnlyList<string>> CajasAsync()
     {
         await using var cn = Conexiones!.PV();
@@ -139,7 +171,8 @@ public sealed class ServicioPV : IDisposable
         if (fila is null) throw new InvalidOperationException($"El usuario {usuario} no existe en Comercial (CAC10000).");
         var id = IdDeUsuario(fila);
         var u = await new CatalogosRepositorio(f.PV).UsuarioAsync(id, usuario);
-        if (f.Configuracion.Caja != caja) Almacen.Guardar(f.Configuracion with { Caja = caja }, null);
+        if (f.Configuracion.Caja != caja) Usar(Almacen.Guardar(f.Configuracion with { Caja = caja }, null));
+        try { await SincronizarClaveSoporteAsync(); } catch (Exception) { /* no impide entrar */ }
         return u;
     }
 

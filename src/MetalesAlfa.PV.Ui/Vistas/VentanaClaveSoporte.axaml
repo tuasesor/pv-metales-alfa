@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MetalesAlfa.PV.Ui.VistasModelo"
+        xmlns:c="using:MetalesAlfa.PV.Ui.Controles"
+        x:Class="MetalesAlfa.PV.Ui.Vistas.VentanaClaveSoporte"
+        x:DataType="vm:ClaveSoporteVM"
+        Title="Clave de soporte" Width="560" Height="420" CanResize="False" WindowStartupLocation="CenterOwner">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Classes="encabezado" Padding="20,14">
+      <StackPanel Orientation="Horizontal" Spacing="10"><c:Icono Geometria="{StaticResource Ic.key}" Tamano="20"/><TextBlock Text="Cambiar la clave de soporte" FontSize="18" FontWeight="Bold"/></StackPanel>
+    </Border>
+    <StackPanel Margin="24,18" Spacing="12">
+      <Border Classes="tarjeta" Padding="12">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <c:Icono Geometria="{StaticResource Ic.alert}" Tamano="18"/>
+          <TextBlock TextWrapping="Wrap" MaxWidth="440" Text="Esta caja sigue con la clave de soporte inicial. Con ella se abre la configuración sin un Administrador. Cámbiala por una que solo conozcan ustedes; se aplica a todas las cajas."/>
+        </StackPanel>
+      </Border>
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.key}" Tamano="14"/><TextBlock Text="Clave nueva (mínimo 10, con letras y números)" Classes="etiqueta"/></StackPanel>
+        <TextBox Text="{Binding Nueva}" PasswordChar="●"/>
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.check}" Tamano="14"/><TextBlock Text="Confirma la clave" Classes="etiqueta"/></StackPanel>
+        <TextBox Text="{Binding Confirmacion}" PasswordChar="●"/>
+      </StackPanel>
+      <TextBlock Text="{Binding Error}" Classes="aviso" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+      <TextBlock Text="Si nadie la recuerda, borra caja.json en %ProgramData%\DelAngel\PVMetalesAlfa y la caja vuelve a pedir la configuración." TextWrapping="Wrap" FontSize="12" Opacity="0.7"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Command="{Binding MasTardeCommand}" IsEnabled="{Binding !Ocupado}">
+          <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.clock}" Tamano="14"/><TextBlock Text="Más tarde"/></StackPanel>
+        </Button>
+        <Button Classes="primario" IsDefault="True" Command="{Binding GuardarCommand}" IsEnabled="{Binding !Ocupado}" Padding="18,0">
+          <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.save}"/><TextBlock Text="Cambiar clave"/></StackPanel>
+        </Button>
+      </StackPanel>
+    </StackPanel>
+  </DockPanel>
+</Window>

@@ -22,6 +22,23 @@ public sealed class CatalogosRepositorio(Func<SqlConnection> conexionPV)
             .ToDictionary(x => x.Clave, x => x.Valor, StringComparer.OrdinalIgnoreCase);
     }
 
+    public async Task<string?> ValorAsync(string clave)
+    {
+        await using var cn = conexionPV();
+        return await cn.ExecuteScalarAsync<string?>("SELECT Valor FROM dbo.pv_Configuracion WHERE Clave = @clave;", new { clave });
+    }
+
+    public async Task GuardarValorAsync(string clave, string valor, string? descripcion = null)
+    {
+        await using var cn = conexionPV();
+        await cn.ExecuteAsync("""
+            MERGE dbo.pv_Configuracion AS t
+            USING (SELECT @clave AS Clave) AS s ON t.Clave = s.Clave
+            WHEN MATCHED THEN UPDATE SET Valor = @valor
+            WHEN NOT MATCHED THEN INSERT (Clave, Valor, Descripcion) VALUES (@clave, @valor, @descripcion);
+            """, new { clave, valor, descripcion });
+    }
+
     public async Task<ResolutorIva> ResolutorIvaAsync()
     {
         var c = await ConfiguracionAsync();
