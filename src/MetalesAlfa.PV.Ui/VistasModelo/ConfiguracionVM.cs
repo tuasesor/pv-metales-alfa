@@ -82,6 +82,9 @@ public sealed partial class ConfiguracionVM : ObservableObject
         if (string.IsNullOrWhiteSpace(BasePV)) return "Falta el nombre de la base del POS.";
         if (string.IsNullOrWhiteSpace(RutaEmpresa) || string.IsNullOrWhiteSpace(BaseComercial))
             return "Elige la empresa de Comercial (botón «Probar conexión» para cargar la lista).";
+        if (MetalesAlfa.PV.Ui.Servicios.EmpresaComercial.EsPredeterminada(BaseComercial)
+            || MetalesAlfa.PV.Ui.Servicios.EmpresaComercial.EsPredeterminada(Empresa?.Nombre))
+            return "La empresa predeterminada de Comercial no se puede usar. Elige la empresa real.";
         if (string.IsNullOrWhiteSpace(Caja)) return "Falta la caja de esta máquina.";
         return null;
     }

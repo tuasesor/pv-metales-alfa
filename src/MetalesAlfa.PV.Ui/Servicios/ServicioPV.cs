@@ -14,8 +14,13 @@ namespace MetalesAlfa.PV.Ui.Servicios;
 public sealed record EmpresaComercial(string Nombre, string Ruta)
 {
     /// <summary>La base SQL de la empresa es la última carpeta de la ruta (C:\Compac\Empresas\adMetalesAlfa → adMetalesAlfa).</summary>
-    public string Base => Path.GetFileName(Ruta.TrimEnd('\\', '/').Replace('\\', Path.DirectorySeparatorChar));
+    public string Base => BaseDe(Ruta);
+    public static string BaseDe(string? ruta) =>
+        string.IsNullOrWhiteSpace(ruta) ? "" : ruta.TrimEnd('\\', '/').Split('\\', '/').Last();
     public override string ToString() => $"{Nombre}  ·  {Base}";
+    /// <summary>La empresa predeterminada de Comercial nunca se usa (dañaría la base default).</summary>
+    public static bool EsPredeterminada(string? nombre) =>
+        !string.IsNullOrWhiteSpace(nombre) && nombre.Trim().Contains("predeterminada", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>Une configuración de la caja, base del POS, consultas a Comercial y SDK. Solo Windows (DPAPI y SDK x86).</summary>
@@ -55,9 +60,25 @@ public sealed class ServicioPV : IDisposable
         catch (SqlException ex) { throw new InvalidOperationException($"No se pudo conectar a {cfg.Servidor} (CompacWAdmin): {ex.Message}", ex); }
         var empresas = (await cn.QueryAsync<(string Nombre, string Ruta)>(
                 "SELECT CNOMBREEMPRESA, CRUTADATOS FROM dbo.Empresas WHERE CIDEMPRESA > 1 ORDER BY CNOMBREEMPRESA;"))
-            .Select(e => new EmpresaComercial(e.Nombre.Trim(), e.Ruta.Trim())).ToList();
+            .Select(e => new EmpresaComercial(e.Nombre.Trim(), e.Ruta.Trim()))
+            .Where(e => !EmpresaComercial.EsPredeterminada(e.Nombre) && !EmpresaComercial.EsPredeterminada(e.Base)).ToList();
         if (empresas.Count == 0) throw new InvalidOperationException("SQL responde, pero CompacWAdmin no tiene empresas de Comercial.");
         return empresas;
+    }
+
+    /// <summary>
+    /// La empresa predeterminada de Comercial (CIDEMPRESA = 1) nunca se usa: abrirla o escribir en ella daña la base default.
+    /// Se revisa por id en CompacWAdmin y, además, por nombre de la base.
+    /// </summary>
+    private static async Task AsegurarNoPredeterminadaAsync(FabricaConexiones f, string ruta, string baseComercial)
+    {
+        if (EmpresaComercial.EsPredeterminada(baseComercial) || EmpresaComercial.EsPredeterminada(EmpresaComercial.BaseDe(ruta)))
+            throw new InvalidOperationException("La empresa predeterminada de Comercial no se puede usar. Elige la empresa real.");
+        await using var cn = new SqlConnection(f.Cadena("CompacWAdmin"));
+        var id = await cn.ExecuteScalarAsync<int?>(
+            "SELECT TOP 1 CIDEMPRESA FROM dbo.Empresas WHERE RTRIM(CRUTADATOS) = @ruta;", new { ruta = ruta.Trim() });
+        if (id is null) throw new InvalidOperationException($"La ruta «{ruta}» no es de ninguna empresa de Comercial.");
+        if (id <= 1) throw new InvalidOperationException("La empresa predeterminada de Comercial no se puede usar. Elige la empresa real.");
     }
 
     private ConfiguracionCaja Completar(ConfiguracionCaja cfg)
@@ -73,6 +94,7 @@ public sealed class ServicioPV : IDisposable
         if (contrasena is null) cfg = Completar(cfg);
         // La base de Comercial también debe abrir con este usuario.
         var f = Fabrica(cfg, contrasena);
+        await AsegurarNoPredeterminadaAsync(f, cfg.RutaEmpresaComercial, cfg.BaseComercial);
         await using (var com = f.Comercial())
         {
             try { await com.OpenAsync(); }
@@ -104,6 +126,7 @@ public sealed class ServicioPV : IDisposable
     public async Task<UsuarioPV> IniciarSesionAsync(string usuario, string contrasena, string caja)
     {
         var f = Conexiones!;
+        await AsegurarNoPredeterminadaAsync(f, f.Configuracion.RutaEmpresaComercial, f.Configuracion.BaseComercial);
         try { await Sdk.IniciarSesionAsync(usuario, contrasena, f.Configuracion.RutaEmpresaComercial); }
         catch (ErrorSdkException ex) when (ex.Funcion == "fSetNombrePAQ")
         { throw new InvalidOperationException($"Comercial rechazó el usuario o la contraseña: {ex.MensajeSdk} (código {ex.Codigo}).", ex); }

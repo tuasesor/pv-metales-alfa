@@ -115,6 +115,20 @@ public class ConfiguracionVMPruebas
     }
 
     [Fact]
+    public async Task No_permite_la_empresa_predeterminada()
+    {
+        var vm = Nuevo();
+        await vm.ProbarAsync();
+        vm.RutaEmpresa = @"C:\Compac\Empresas\adPredeterminada";
+        vm.BaseComercial = "adPredeterminada";
+        await vm.GuardarAsync();
+        Assert.True(vm.MensajeEsError);
+        Assert.False(vm.Listo);
+        Assert.True(MetalesAlfa.PV.Ui.Servicios.EmpresaComercial.EsPredeterminada("Empresa Predeterminada"));
+        Assert.Equal("adMetalesAlfa", MetalesAlfa.PV.Ui.Servicios.EmpresaComercial.BaseDe(@"C:\Compac\Empresas\adMetalesAlfa\"));
+    }
+
+    [Fact]
     public async Task Sin_permiso_pide_credenciales_elevadas_una_vez()
     {
         var vm = Nuevo(() => throw new MetalesAlfa.PV.Datos.Migraciones.RequierePermisosException("Sin permiso", new Exception()));

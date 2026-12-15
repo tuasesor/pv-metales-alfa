@@ -94,6 +94,9 @@ public sealed class SdkComercial : ISdkComercial, IDisposable
                        ?? throw new InvalidOperationException("No se encontró DIRECTORIOBASE de Comercial en el registro.");
         if (string.IsNullOrWhiteSpace(rutaEmpresa))
             throw new InvalidOperationException("Falta la ruta de la empresa de Comercial en la configuración de la caja.");
+        // Nunca abrir la empresa predeterminada de Comercial: dañaría la base default.
+        if (rutaEmpresa.Contains("predeterminada", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("La empresa predeterminada de Comercial no se puede abrir desde el POS.");
         Mgw.SetCurrentDirectory(binarios);
         Mgw.SetDllDirectory(binarios);
         if (_sesion)
