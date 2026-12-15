@@ -77,7 +77,7 @@ public class PrincipalVMPruebas
         var vm = new LoginVM((u, p, c) => u == "SUPERVISOR" ? Task.FromResult(new UsuarioPV(1, u, Rol.Administrador, "01"))
                                                          : throw new InvalidOperationException("Usuario o contraseña incorrectos según Comercial."),
                              ["CAJA-01", "CAJA-02"], "CAJA-02");
-        vm.Entro += (u, _) => entro = u;
+        vm.Entro += (u, _) => { entro = u; return Task.CompletedTask; };
         await vm.EntrarAsync();
         Assert.Equal("Escribe tu usuario de Comercial.", vm.Error);
         vm.Usuario = "maria"; vm.Contrasena = "x";
@@ -88,6 +88,39 @@ public class PrincipalVMPruebas
         vm.Usuario = "supervisor";
         await vm.EntrarAsync();
         Assert.Equal(Rol.Administrador, entro!.Rol);
+        Assert.True(vm.Ocupado);                       // queda bloqueado mientras abre la principal
+    }
+
+    [Fact]
+    public async Task Configuracion_solo_la_abre_un_administrador()
+    {
+        var abrio = false;
+        var vm = new LoginVM((u, p, c) => Task.FromResult(new UsuarioPV(2, u, u == "SUPERVISOR" ? Rol.Administrador : Rol.Cajero, "01")),
+                             ["CAJA-01"], "CAJA-01");
+        vm.PideConfiguracion += () => abrio = true;
+        await vm.AbrirConfiguracionAsync();
+        Assert.False(abrio); Assert.Contains("Administrador", vm.Error);
+        vm.Usuario = "maria"; vm.Contrasena = "x";
+        await vm.AbrirConfiguracionAsync();
+        Assert.False(abrio); Assert.Contains("Solo un Administrador", vm.Error);
+        vm.Usuario = "supervisor"; vm.Contrasena = "x";
+        await vm.AbrirConfiguracionAsync();
+        Assert.True(abrio); Assert.False(vm.Ocupado);
+    }
+
+    [Fact]
+    public async Task Mientras_valida_bloquea_y_dice_que_hace()
+    {
+        var tcs = new TaskCompletionSource<UsuarioPV>();
+        var vm = new LoginVM((_, _, _) => tcs.Task, ["CAJA-01"], "CAJA-01") { Usuario = "SUPERVISOR", Contrasena = "x" };
+        var t = vm.EntrarAsync();
+        Assert.True(vm.Ocupado);
+        Assert.False(vm.EntrarCommand.CanExecute(null));
+        Assert.False(vm.AbrirConfiguracionCommand.CanExecute(null));
+        Assert.Contains("Validando", vm.Estado);
+        tcs.SetException(new InvalidOperationException("Comercial rechazó"));
+        await t;
+        Assert.False(vm.Ocupado); Assert.Null(vm.Estado);
     }
 }
 

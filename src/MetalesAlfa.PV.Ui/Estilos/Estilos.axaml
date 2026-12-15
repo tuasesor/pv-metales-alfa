@@ -55,6 +55,9 @@
     <Setter Property="Background" Value="{DynamicResource Pv.Ac}"/>
     <Setter Property="Foreground" Value="{DynamicResource Pv.OnAc}"/>
   </Style>
+  <Style Selector="Button.primario:disabled">
+    <Setter Property="Opacity" Value="0.45"/>
+  </Style>
   <Style Selector="TextBox.num">
     <Setter Property="TextAlignment" Value="Right"/>
   </Style>

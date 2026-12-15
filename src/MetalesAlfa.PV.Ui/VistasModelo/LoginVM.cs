@@ -5,7 +5,11 @@ using MetalesAlfa.PV.Dominio.Seguridad;
 
 namespace MetalesAlfa.PV.Ui.VistasModelo;
 
-/// <summary>Inicio de sesión: solo usuario, contraseña y caja. El agente y el rol salen de la configuración.</summary>
+/// <summary>
+/// Inicio de sesión: solo usuario, contraseña y caja. El agente y el rol salen de la configuración.
+/// Mientras valida, toda la ventana queda bloqueada y muestra en qué paso va.
+/// La configuración de la caja solo la abre un Administrador (valida usuario y contraseña con Comercial).
+/// </summary>
 public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>> iniciar, IEnumerable<string> cajas, string cajaPorOmision)
     : ObservableObject
 {
@@ -15,13 +19,18 @@ public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>
     [ObservableProperty] public partial string Contrasena { get; set; } = "";
     [ObservableProperty] public partial string? Caja { get; set; } = cajaPorOmision;
     [ObservableProperty] public partial string? Error { get; set; }
-    [ObservableProperty] public partial bool Ocupado { get; set; }
+    [ObservableProperty] public partial string? Estado { get; set; }
 
-    public event Action<UsuarioPV, string>? Entro;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Libre))]
+    [NotifyCanExecuteChangedFor(nameof(EntrarCommand), nameof(AbrirConfiguracionCommand))]
+    public partial bool Ocupado { get; set; }
+
+    public bool Libre => !Ocupado;
+
+    /// <summary>Se dispara al entrar. La ventana sigue bloqueada mientras se abre la principal.</summary>
+    public event Func<UsuarioPV, string, Task>? Entro;
     public event Action? PideConfiguracion;
-
-    [RelayCommand]
-    public void AbrirConfiguracion() => PideConfiguracion?.Invoke();
 
     /// <summary>Los usuarios de Comercial van en mayúsculas.</summary>
     partial void OnUsuarioChanged(string value)
@@ -30,19 +39,53 @@ public sealed partial class LoginVM(Func<string, string, string, Task<UsuarioPV>
         if (m != value) Usuario = m;
     }
 
-    [RelayCommand]
+    private string? Validar()
+    {
+        if (string.IsNullOrWhiteSpace(Usuario)) return "Escribe tu usuario de Comercial.";
+        if (Caja is null) return "Elige la caja.";
+        return null;
+    }
+
+    [RelayCommand(CanExecute = nameof(Libre))]
     public async Task EntrarAsync()
     {
         Error = null;
-        if (string.IsNullOrWhiteSpace(Usuario)) { Error = "Escribe tu usuario de Comercial."; return; }
-        if (Caja is null) { Error = "Elige la caja."; return; }
+        if (Validar() is { } falta) { Error = falta; return; }
+        Ocupado = true;
+        var entro = false;
+        try
+        {
+            Estado = "Validando usuario y contraseña con Comercial…";
+            var u = await iniciar(Usuario.Trim().ToUpperInvariant(), Contrasena, Caja!);
+            Estado = $"Bienvenido, {u.Nombre}. Abriendo el punto de venta…";
+            entro = true;
+            if (Entro is not null) await Entro(u, Caja!);
+        }
+        catch (Exception ex) { Error = ex.Message; entro = false; }
+        finally
+        {
+            Contrasena = "";
+            if (!entro) { Ocupado = false; Estado = null; }
+        }
+    }
+
+    /// <summary>Solo un Administrador puede cambiar servidor, bases o empresa de esta caja.</summary>
+    [RelayCommand(CanExecute = nameof(Libre))]
+    public async Task AbrirConfiguracionAsync()
+    {
+        Error = null;
+        if (string.IsNullOrWhiteSpace(Usuario) || Contrasena.Length == 0)
+        { Error = "Para cambiar la configuración escribe el usuario y la contraseña de un Administrador."; return; }
         Ocupado = true;
         try
         {
-            var u = await iniciar(Usuario.Trim().ToUpperInvariant(), Contrasena, Caja);
-            Entro?.Invoke(u, Caja);
+            Estado = "Verificando permisos de Administrador…";
+            var u = await iniciar(Usuario.Trim().ToUpperInvariant(), Contrasena, Caja ?? Cajas.FirstOrDefault() ?? "");
+            if (u.Rol != Rol.Administrador)
+            { Error = "Solo un Administrador puede cambiar la configuración de la caja."; return; }
+            PideConfiguracion?.Invoke();
         }
         catch (Exception ex) { Error = ex.Message; }
-        finally { Ocupado = false; Contrasena = ""; }
+        finally { Ocupado = false; Estado = null; Contrasena = ""; }
     }
 }

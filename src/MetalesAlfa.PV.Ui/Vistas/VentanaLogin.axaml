@@ -20,22 +20,28 @@
       <TextBlock Text="Inicio de sesión" FontSize="24" FontWeight="Bold"/>
       <StackPanel Spacing="4">
         <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.user}" Tamano="14"/><TextBlock Text="Usuario" Classes="etiqueta"/></StackPanel>
-        <TextBox x:Name="TxtUsuario" Text="{Binding Usuario}" PlaceholderText="SUPERVISOR"/>
+        <TextBox x:Name="TxtUsuario" Text="{Binding Usuario}" PlaceholderText="SUPERVISOR" IsEnabled="{Binding Libre}"/>
       </StackPanel>
       <StackPanel Spacing="4">
         <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.key}" Tamano="14"/><TextBlock Text="Contraseña" Classes="etiqueta"/></StackPanel>
-        <TextBox Text="{Binding Contrasena}" PasswordChar="●"/>
+        <TextBox Text="{Binding Contrasena}" PasswordChar="●" IsEnabled="{Binding Libre}"/>
       </StackPanel>
       <StackPanel Spacing="4">
         <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.server}" Tamano="14"/><TextBlock Text="Caja" Classes="etiqueta"/></StackPanel>
-        <ComboBox ItemsSource="{Binding Cajas}" SelectedItem="{Binding Caja}" HorizontalAlignment="Stretch"/>
+        <ComboBox ItemsSource="{Binding Cajas}" SelectedItem="{Binding Caja}" HorizontalAlignment="Stretch" IsEnabled="{Binding Libre}"/>
       </StackPanel>
-      <TextBlock Text="{Binding Error}" Classes="aviso" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-      <Button Classes="primario" HorizontalAlignment="Stretch" IsDefault="True" Command="{Binding EntrarCommand}" IsEnabled="{Binding !Ocupado}">
+      <Border Classes="tarjeta" Padding="12,10" IsVisible="{Binding Ocupado}">
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.lock}" Tamano="14"/><TextBlock Text="{Binding Estado}" FontWeight="SemiBold" TextWrapping="Wrap"/></StackPanel>
+          <ProgressBar IsIndeterminate="True" Height="4" MinHeight="4"/>
+        </StackPanel>
+      </Border>
+      <TextBlock Text="{Binding Error}" Classes="aviso" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+      <Button Classes="primario" HorizontalAlignment="Stretch" IsDefault="True" Command="{Binding EntrarCommand}">
         <StackPanel Orientation="Horizontal" Spacing="8"><c:Icono Geometria="{StaticResource Ic.lock}"/><TextBlock Text="Entrar"/></StackPanel>
       </Button>
       <Button HorizontalAlignment="Center" Background="Transparent" Command="{Binding AbrirConfiguracionCommand}">
-        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.gear}" Tamano="14"/><TextBlock Text="Configuración de la caja" FontSize="13"/></StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="6"><c:Icono Geometria="{StaticResource Ic.gear}" Tamano="14"/><TextBlock Text="Configuración de la caja (solo Administrador)" FontSize="13"/></StackPanel>
       </Button>
     </StackPanel>
   </Grid>

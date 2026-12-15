@@ -71,7 +71,7 @@ internal sealed class Arranque(IClassicDesktopStyleApplicationLifetime vida) : I
         var cajas = await _pv.CajasAsync();
         var vm = new LoginVM(_pv.IniciarSesionAsync, cajas, _pv.Conexiones!.Configuracion.Caja);
         var w = new VentanaLogin { DataContext = vm };
-        vm.Entro += async (u, caja) => { await MostrarPrincipalAsync(u, caja); w.Close(); };
+        vm.Entro += async (u, caja) => { await MostrarPrincipalAsync(u, caja); w.Close(); };  // si falla, el login muestra el error
         vm.PideConfiguracion += () => { MostrarConfiguracion(null); w.Close(); };
         w.Closed += (_, _) => { if (vida.MainWindow == w) vida.Shutdown(); };
         Mostrar(w);
